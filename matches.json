@@ -4,7 +4,7 @@
   "platform": "League of Legends",
   "source": "OP.GG 공개 전적",
   "sourceUrl": "https://op.gg/lol/summoners/kr/%EB%8B%AD%EC%9D%B8%EB%8D%B0%EC%9A%94-%EA%BC%AC%EA%BC%AC%EB%8C%81%EA%BC%AC%EA%BC%AC",
-  "updatedAt": "2026-12-04T22:27:37+09:00",
+  "updatedAt": "2026-12-04T23:02:37+09:00",
   "profile": {
     "riotId": "닭인데요#꼬꼬댁꼬꼬",
     "puuid": "cM39xEhM9OuWE3DanwpmtstbTeSi4IcEYFTX4ctJSceWzNxLxjplHTbB39x35PHAQb0HppSHEBpuWQ",
@@ -23,6 +23,397 @@
   },
   "matches": [
     {
+      "matchId": "m_eaDVNbCj_wYwTix8S7URQwvZJLLQUXi0LKGc-PIUk=",
+      "startedAt": "2026-12-04T22:54:37+09:00",
+      "queue": "FLEXRANKED",
+      "champion": "Lux",
+      "result": "LOSE",
+      "kills": 2,
+      "deaths": 7,
+      "assists": 6,
+      "kda": "1.14:1",
+      "cs": 39,
+      "opScore": 2.533,
+      "opScoreRank": 8,
+      "startTimeMs": 1796392477000,
+      "queueName": "Ranked Flex",
+      "map": "SUMMONERS_RIFT",
+      "patch": "16.23",
+      "durationSeconds": 1742,
+      "position": "SUPPORT",
+      "url": "https://op.gg/lol/summoners/kr/%EB%8B%AD%EC%9D%B8%EB%8D%B0%EC%9A%94-%EA%BC%AC%EA%BC%AC%EB%8C%81%EA%BC%AC%EA%BC%AC/matches/m_eaDVNbCj_wYwTix8S7URQwvZJLLQUXi0LKGc-PIUk%3D/1796392477000",
+      "build": {
+        "items": [
+          {
+            "id": 3871,
+            "name": "Zaz'Zak's Realmspike"
+          },
+          {
+            "id": 6655,
+            "name": "Luden's Echo"
+          },
+          {
+            "id": 3916,
+            "name": "Oblivion Orb"
+          },
+          {
+            "id": 3020,
+            "name": "Sorcerer's Shoes"
+          },
+          {
+            "id": 3802,
+            "name": "Lost Chapter"
+          },
+          {
+            "id": 0,
+            "name": ""
+          },
+          {
+            "id": 3364,
+            "name": "Oracle Lens"
+          },
+          {
+            "id": 2055,
+            "name": "Control Ward"
+          }
+        ],
+        "runes": [
+          {
+            "id": 8229,
+            "name": "Arcane Comet"
+          },
+          {
+            "id": 8100,
+            "name": "Domination"
+          }
+        ],
+        "spells": [
+          {
+            "id": 7,
+            "name": "Heal"
+          },
+          {
+            "id": 4,
+            "name": "Flash"
+          }
+        ]
+      },
+      "team": "BLUE",
+      "participants": [
+        {
+          "team": "BLUE",
+          "position": "TOP",
+          "champion": "Yone",
+          "summoner": "다 봉#봉봉봉봉",
+          "level": 17,
+          "kills": 11,
+          "deaths": 5,
+          "assists": 2,
+          "cs": 253,
+          "gold": 15344,
+          "damageToChampions": 29066,
+          "damageTaken": 23891,
+          "visionScore": 18,
+          "wardsPlaced": 4,
+          "wardsKilled": 4,
+          "multiKill": 3,
+          "opScore": 5.804,
+          "opScoreRank": 5,
+          "result": "LOSE",
+          "items": [
+            3031,
+            2504,
+            1029,
+            3153,
+            6673,
+            3006
+          ],
+          "trinketItem": 3364
+        },
+        {
+          "team": "BLUE",
+          "position": "JUNGLE",
+          "champion": "Nocturne",
+          "summoner": "Destiny#KOR",
+          "level": 14,
+          "kills": 7,
+          "deaths": 10,
+          "assists": 5,
+          "cs": 157,
+          "gold": 12458,
+          "damageToChampions": 12311,
+          "damageTaken": 29733,
+          "visionScore": 30,
+          "wardsPlaced": 5,
+          "wardsKilled": 2,
+          "multiKill": 2,
+          "opScore": 3.286,
+          "opScoreRank": 7,
+          "result": "LOSE",
+          "items": [
+            6698,
+            1036,
+            2019,
+            6676,
+            3111,
+            6696
+          ],
+          "trinketItem": 3364
+        },
+        {
+          "team": "BLUE",
+          "position": "MID",
+          "champion": "Galio",
+          "summoner": "EG Demon1#GOD",
+          "level": 15,
+          "kills": 2,
+          "deaths": 3,
+          "assists": 7,
+          "cs": 174,
+          "gold": 8916,
+          "damageToChampions": 15492,
+          "damageTaken": 28745,
+          "visionScore": 20,
+          "wardsPlaced": 12,
+          "wardsKilled": 0,
+          "multiKill": 1,
+          "opScore": 4.196,
+          "opScoreRank": 6,
+          "result": "LOSE",
+          "items": [
+            1120,
+            2420,
+            6664,
+            0,
+            4005,
+            3173
+          ],
+          "trinketItem": 3340
+        },
+        {
+          "team": "BLUE",
+          "position": "ADC",
+          "champion": "Kog'Maw",
+          "summoner": "꽃이피고지듯#내껀데요",
+          "level": 14,
+          "kills": 0,
+          "deaths": 7,
+          "assists": 6,
+          "cs": 240,
+          "gold": 10018,
+          "damageToChampions": 13085,
+          "damageTaken": 20893,
+          "visionScore": 14,
+          "wardsPlaced": 7,
+          "wardsKilled": 4,
+          "multiKill": 0,
+          "opScore": 2.383,
+          "opScoreRank": 10,
+          "result": "LOSE",
+          "items": [
+            1086,
+            2031,
+            3124,
+            6675,
+            3051,
+            1043
+          ],
+          "trinketItem": 3363
+        },
+        {
+          "team": "BLUE",
+          "position": "SUPPORT",
+          "champion": "Lux",
+          "summoner": "닭인데요#꼬꼬댁꼬꼬",
+          "level": 12,
+          "kills": 2,
+          "deaths": 7,
+          "assists": 6,
+          "cs": 39,
+          "gold": 7668,
+          "damageToChampions": 9983,
+          "damageTaken": 17265,
+          "visionScore": 99,
+          "wardsPlaced": 42,
+          "wardsKilled": 16,
+          "multiKill": 1,
+          "opScore": 2.533,
+          "opScoreRank": 8,
+          "result": "LOSE",
+          "items": [
+            3871,
+            6655,
+            3916,
+            3020,
+            3802,
+            0
+          ],
+          "trinketItem": 3364
+        },
+        {
+          "team": "RED",
+          "position": "TOP",
+          "champion": "Jax",
+          "summoner": "리 s#KR1",
+          "level": 16,
+          "kills": 3,
+          "deaths": 9,
+          "assists": 4,
+          "cs": 196,
+          "gold": 10539,
+          "damageToChampions": 17889,
+          "damageTaken": 25820,
+          "visionScore": 27,
+          "wardsPlaced": 11,
+          "wardsKilled": 1,
+          "multiKill": 1,
+          "opScore": 2.515,
+          "opScoreRank": 9,
+          "result": "WIN",
+          "items": [
+            6631,
+            3047,
+            3133,
+            1086,
+            3078,
+            0
+          ],
+          "trinketItem": 3340
+        },
+        {
+          "team": "RED",
+          "position": "JUNGLE",
+          "champion": "Taliyah",
+          "summoner": "EverythingAtOnce#KR1",
+          "level": 16,
+          "kills": 7,
+          "deaths": 3,
+          "assists": 15,
+          "cs": 210,
+          "gold": 13816,
+          "damageToChampions": 19755,
+          "damageTaken": 22747,
+          "visionScore": 59,
+          "wardsPlaced": 16,
+          "wardsKilled": 5,
+          "multiKill": 1,
+          "opScore": 8.374,
+          "opScoreRank": 2,
+          "result": "WIN",
+          "items": [
+            4645,
+            2503,
+            3157,
+            3020,
+            3145,
+            3113
+          ],
+          "trinketItem": 3340
+        },
+        {
+          "team": "RED",
+          "position": "MID",
+          "champion": "Ezreal",
+          "summoner": "ngch#3356",
+          "level": 16,
+          "kills": 13,
+          "deaths": 3,
+          "assists": 3,
+          "cs": 186,
+          "gold": 13649,
+          "damageToChampions": 23990,
+          "damageTaken": 16746,
+          "visionScore": 21,
+          "wardsPlaced": 10,
+          "wardsKilled": 5,
+          "multiKill": 2,
+          "opScore": 6.736,
+          "opScoreRank": 4,
+          "result": "WIN",
+          "items": [
+            3175,
+            3100,
+            3146,
+            3145,
+            4646,
+            0
+          ],
+          "trinketItem": 3363
+        },
+        {
+          "team": "RED",
+          "position": "ADC",
+          "champion": "Xayah",
+          "summoner": "승원장#승원장",
+          "level": 16,
+          "kills": 9,
+          "deaths": 3,
+          "assists": 12,
+          "cs": 287,
+          "gold": 17557,
+          "damageToChampions": 33116,
+          "damageTaken": 17915,
+          "visionScore": 23,
+          "wardsPlaced": 10,
+          "wardsKilled": 6,
+          "multiKill": 2,
+          "opScore": 8.738,
+          "opScoreRank": 1,
+          "result": "WIN",
+          "items": [
+            1038,
+            3508,
+            6675,
+            3033,
+            3031,
+            1053
+          ],
+          "trinketItem": 3363
+        },
+        {
+          "team": "RED",
+          "position": "SUPPORT",
+          "champion": "Nami",
+          "summoner": "님머리조준#KR1",
+          "level": 13,
+          "kills": 0,
+          "deaths": 4,
+          "assists": 21,
+          "cs": 23,
+          "gold": 8882,
+          "damageToChampions": 7753,
+          "damageTaken": 16994,
+          "visionScore": 100,
+          "wardsPlaced": 40,
+          "wardsKilled": 16,
+          "multiKill": 0,
+          "opScore": 7.037,
+          "opScoreRank": 3,
+          "result": "WIN",
+          "items": [
+            3504,
+            3222,
+            3158,
+            3870,
+            3916,
+            3067
+          ],
+          "trinketItem": 3364
+        }
+      ],
+      "teamKills": {
+        "blue": 22,
+        "red": 32
+      },
+      "killParticipation": 36,
+      "teamGold": {
+        "blue": 54404,
+        "red": 64443
+      },
+      "durationLabel": "29:02",
+      "feedback": "와드 42개 설치·16개 제거로 시야 점수 99점을 채우며 자야·나미 상대로 끝까지 버텼습니다. 다만 미드 이즈리얼·탈리야·자야 화력이 커지면서 7데스·킬관여 36%로 묶인 만큼, 코그모 옆에서 W 보호막·Q 받아치기 각을 조금 더 우선하면 안정적입니다."
+    },
+    {
       "matchId": "m_eaDVNbCj9pd27JqFJAguHRI3uYMw6VPRu5zpynuJc=",
       "startedAt": "2026-12-04T22:21:32+09:00",
       "queue": "FLEXRANKED",
@@ -33,7 +424,7 @@
       "assists": 4,
       "kda": "0.67:1",
       "cs": 44,
-      "opScore": 1.274,
+      "opScore": 1.3,
       "opScoreRank": 10,
       "startTimeMs": 1796390492000,
       "queueName": "Ranked Flex",
@@ -424,7 +815,7 @@
       "assists": 14,
       "kda": "4.67:1",
       "cs": 23,
-      "opScore": 7.516,
+      "opScore": 7.5,
       "opScoreRank": 3,
       "startTimeMs": 1796388588000,
       "queueName": "Ranked Flex",
@@ -7447,397 +7838,6 @@
       },
       "durationLabel": "27:57",
       "feedback": "1/4/16(KDA 4.25)에 시야 점수 95점(와드 33설치·12파괴, 양 팀 1위)으로 상대 블리츠크랭크(94점)와의 시야 싸움을 근소하게 이기며 3연패를 끊었습니다. 루덴·망각의 구·딜 서폿 트리로 포킹과 속박 어시스트를 안정적으로 쌓아 팀 화력(멜·칼리스타)을 잘 뒷받침한 판입니다."
-    },
-    {
-      "matchId": "m_eaDVNbCj-t5x5OLVEZyAzLfiAyk6cWEFtCoz43Vm4=",
-      "startedAt": "2026-11-25T21:37:35+09:00",
-      "queue": "FLEXRANKED",
-      "champion": "Swain",
-      "result": "LOSE",
-      "kills": 0,
-      "deaths": 10,
-      "assists": 3,
-      "kda": "0.30:1",
-      "cs": 16,
-      "opScore": 0,
-      "opScoreRank": 10,
-      "startTimeMs": 1795610255000,
-      "queueName": "Ranked Flex",
-      "map": "SUMMONERS_RIFT",
-      "patch": "16.23",
-      "durationSeconds": 1226,
-      "position": "SUPPORT",
-      "url": "https://op.gg/lol/summoners/kr/%EB%8B%AD%EC%9D%B8%EB%8D%B0%EC%9A%94-%EA%BC%AC%EA%BC%AC%EB%8C%81%EA%BC%AC%EA%BC%AC/matches/m_eaDVNbCj-t5x5OLVEZyAzLfiAyk6cWEFtCoz43Vm4%3D/1795610255000",
-      "build": {
-        "items": [
-          {
-            "id": 3871,
-            "name": "Zaz'Zak's Realmspike"
-          },
-          {
-            "id": 3116,
-            "name": "Rylai's Crystal Scepter"
-          },
-          {
-            "id": 1001,
-            "name": "Boots"
-          },
-          {
-            "id": 1031,
-            "name": "Chain Vest"
-          },
-          {
-            "id": 1028,
-            "name": "Ruby Crystal"
-          },
-          {
-            "id": 0,
-            "name": ""
-          },
-          {
-            "id": 3364,
-            "name": "Oracle Lens"
-          },
-          {
-            "id": 2055,
-            "name": "Control Ward"
-          }
-        ],
-        "runes": [
-          {
-            "id": 8112,
-            "name": "Electrocute"
-          },
-          {
-            "id": 8000,
-            "name": "Precision"
-          }
-        ],
-        "spells": [
-          {
-            "id": 7,
-            "name": "Heal"
-          },
-          {
-            "id": 4,
-            "name": "Flash"
-          }
-        ]
-      },
-      "team": "RED",
-      "participants": [
-        {
-          "team": "BLUE",
-          "position": "TOP",
-          "champion": "Camille",
-          "summoner": "윤두룽#0321",
-          "level": 13,
-          "kills": 4,
-          "deaths": 1,
-          "assists": 2,
-          "cs": 122,
-          "gold": 7036,
-          "damageToChampions": 9304,
-          "damageTaken": 15681,
-          "visionScore": 9,
-          "wardsPlaced": 4,
-          "wardsKilled": 0,
-          "multiKill": 1,
-          "opScore": 5.349,
-          "opScoreRank": 5,
-          "result": "WIN",
-          "items": [
-            1055,
-            3078,
-            3077,
-            3111,
-            1036,
-            1036
-          ],
-          "trinketItem": 3364
-        },
-        {
-          "team": "BLUE",
-          "position": "JUNGLE",
-          "champion": "Graves",
-          "summoner": "아약아약아약#KR1",
-          "level": 12,
-          "kills": 7,
-          "deaths": 1,
-          "assists": 3,
-          "cs": 123,
-          "gold": 9108,
-          "damageToChampions": 11350,
-          "damageTaken": 10524,
-          "visionScore": 18,
-          "wardsPlaced": 4,
-          "wardsKilled": 1,
-          "multiKill": 3,
-          "opScore": 7.523,
-          "opScoreRank": 4,
-          "result": "WIN",
-          "items": [
-            6676,
-            6697,
-            1033,
-            1001,
-            1036,
-            0
-          ],
-          "trinketItem": 3364
-        },
-        {
-          "team": "BLUE",
-          "position": "MID",
-          "champion": "Xerath",
-          "summoner": "아라따뚜#1863",
-          "level": 14,
-          "kills": 6,
-          "deaths": 1,
-          "assists": 7,
-          "cs": 152,
-          "gold": 7887,
-          "damageToChampions": 14186,
-          "damageTaken": 7082,
-          "visionScore": 14,
-          "wardsPlaced": 7,
-          "wardsKilled": 2,
-          "multiKill": 1,
-          "opScore": 8.685,
-          "opScoreRank": 3,
-          "result": "WIN",
-          "items": [
-            2031,
-            1056,
-            6655,
-            3175,
-            3145,
-            0
-          ],
-          "trinketItem": 3340
-        },
-        {
-          "team": "BLUE",
-          "position": "ADC",
-          "champion": "Xayah",
-          "summoner": "원딜왕 엄복동#KR1",
-          "level": 12,
-          "kills": 12,
-          "deaths": 2,
-          "assists": 6,
-          "cs": 182,
-          "gold": 10999,
-          "damageToChampions": 18837,
-          "damageTaken": 11753,
-          "visionScore": 20,
-          "wardsPlaced": 9,
-          "wardsKilled": 1,
-          "multiKill": 2,
-          "opScore": 10,
-          "opScoreRank": 2,
-          "result": "WIN",
-          "items": [
-            6675,
-            3508,
-            3035,
-            6670,
-            0,
-            1086
-          ],
-          "trinketItem": 3363
-        },
-        {
-          "team": "BLUE",
-          "position": "SUPPORT",
-          "champion": "Leona",
-          "summoner": "이소띠#KR2",
-          "level": 11,
-          "kills": 0,
-          "deaths": 1,
-          "assists": 19,
-          "cs": 26,
-          "gold": 7171,
-          "damageToChampions": 6318,
-          "damageTaken": 12786,
-          "visionScore": 57,
-          "wardsPlaced": 19,
-          "wardsKilled": 7,
-          "multiKill": 0,
-          "opScore": 10,
-          "opScoreRank": 1,
-          "result": "WIN",
-          "items": [
-            3075,
-            3111,
-            3876,
-            3067,
-            1033,
-            1029
-          ],
-          "trinketItem": 3364
-        },
-        {
-          "team": "RED",
-          "position": "TOP",
-          "champion": "Malphite",
-          "summoner": "청 아#2004",
-          "level": 13,
-          "kills": 2,
-          "deaths": 3,
-          "assists": 1,
-          "cs": 140,
-          "gold": 7696,
-          "damageToChampions": 13733,
-          "damageTaken": 12635,
-          "visionScore": 11,
-          "wardsPlaced": 4,
-          "wardsKilled": 2,
-          "multiKill": 1,
-          "opScore": 3.959,
-          "opScoreRank": 7,
-          "result": "LOSE",
-          "items": [
-            3068,
-            3076,
-            3111,
-            1031,
-            2055,
-            1056
-          ],
-          "trinketItem": 3364
-        },
-        {
-          "team": "RED",
-          "position": "JUNGLE",
-          "champion": "Vi",
-          "summoner": "Destiny#KOR",
-          "level": 12,
-          "kills": 3,
-          "deaths": 3,
-          "assists": 3,
-          "cs": 132,
-          "gold": 8809,
-          "damageToChampions": 6617,
-          "damageTaken": 15826,
-          "visionScore": 13,
-          "wardsPlaced": 1,
-          "wardsKilled": 2,
-          "multiKill": 1,
-          "opScore": 4.651,
-          "opScoreRank": 6,
-          "result": "LOSE",
-          "items": [
-            1029,
-            1029,
-            0,
-            3078,
-            3047,
-            3071
-          ],
-          "trinketItem": 3364
-        },
-        {
-          "team": "RED",
-          "position": "MID",
-          "champion": "Viktor",
-          "summoner": "EG Demon1#GOD",
-          "level": 12,
-          "kills": 1,
-          "deaths": 5,
-          "assists": 0,
-          "cs": 150,
-          "gold": 6631,
-          "damageToChampions": 9668,
-          "damageTaken": 12122,
-          "visionScore": 16,
-          "wardsPlaced": 7,
-          "wardsKilled": 2,
-          "multiKill": 1,
-          "opScore": 1.785,
-          "opScoreRank": 8,
-          "result": "LOSE",
-          "items": [
-            1056,
-            1052,
-            2503,
-            2055,
-            3057,
-            3175
-          ],
-          "trinketItem": 3364
-        },
-        {
-          "team": "RED",
-          "position": "ADC",
-          "champion": "Kalista",
-          "summoner": "꽃이피고지듯#내껀데요",
-          "level": 10,
-          "kills": 0,
-          "deaths": 8,
-          "assists": 1,
-          "cs": 134,
-          "gold": 6652,
-          "damageToChampions": 6465,
-          "damageTaken": 12587,
-          "visionScore": 16,
-          "wardsPlaced": 7,
-          "wardsKilled": 3,
-          "multiKill": 0,
-          "opScore": 0.433,
-          "opScoreRank": 9,
-          "result": "LOSE",
-          "items": [
-            1086,
-            2031,
-            3087,
-            1042,
-            1037,
-            0
-          ],
-          "trinketItem": 3340
-        },
-        {
-          "team": "RED",
-          "position": "SUPPORT",
-          "champion": "Swain",
-          "summoner": "닭인데요#꼬꼬댁꼬꼬",
-          "level": 9,
-          "kills": 0,
-          "deaths": 10,
-          "assists": 3,
-          "cs": 16,
-          "gold": 4881,
-          "damageToChampions": 6624,
-          "damageTaken": 19260,
-          "visionScore": 36,
-          "wardsPlaced": 14,
-          "wardsKilled": 4,
-          "multiKill": 0,
-          "opScore": 0,
-          "opScoreRank": 10,
-          "result": "LOSE",
-          "items": [
-            3871,
-            3116,
-            1001,
-            1031,
-            1028,
-            0
-          ],
-          "trinketItem": 3364
-        }
-      ],
-      "teamKills": {
-        "blue": 29,
-        "red": 6
-      },
-      "killParticipation": 50,
-      "teamGold": {
-        "blue": 42201,
-        "red": 34669
-      },
-      "durationLabel": "20:26",
-      "feedback": "레오나·자야 조합에 제라스 포킹까지 겹쳐 바텀 라인전부터 크게 밀린 자유 랭크 경기였습니다. 상대 돌진기·속박 연계가 매서울 때는 2레벨 이후 거리 조절과 부쉬 시야 체크에 더 무게를 두는 편이 좋습니다."
     }
   ]
 }
