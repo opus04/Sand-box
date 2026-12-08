@@ -3219,24 +3219,24 @@ body:not([data-view="hub"]) #tvHub{display:none !important}
   display:grid;grid-auto-flow:column;grid-auto-columns:clamp(128px,10.6vw,168px);
   gap:clamp(10px,1.1vw,16px);
   overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
-  padding:2px 2px 8px;scrollbar-width:none;
+  padding:2px 2px 8px;scrollbar-width:none;align-items:start;
 }
 .tv-rail::-webkit-scrollbar{display:none}
 .tv-card{
-  position:relative;display:block;cursor:pointer;text-decoration:none;
+  position:relative;display:block;align-self:start;cursor:pointer;text-decoration:none;
   border:0;padding:0;background:none;text-align:left;color:inherit;
   scroll-snap-align:start;
   transition:transform .26s cubic-bezier(.2,.8,.3,1);
 }
 .tv-card:hover,.tv-card:focus-visible{transform:translateY(-6px);outline:none}
 .tv-card-art{
-  position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:12px;
+  position:relative;aspect-ratio:2/3;height:auto;overflow:hidden;border-radius:12px;
   background:#06101C;
   border:1px solid rgba(150,200,230,.14);
   box-shadow:0 16px 34px -26px #000;
   transition:border-color .26s ease,box-shadow .26s ease;
 }
-.tv-card-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.3,1),filter .3s ease}
+.tv-card-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.3,1),filter .3s ease}
 .tv-card:hover .tv-card-art{border-color:color-mix(in srgb,var(--ac,#38BDF8) 55%,transparent);box-shadow:0 22px 44px -22px color-mix(in srgb,var(--ac,#38BDF8) 55%,transparent)}
 .tv-card:hover .tv-card-art img{transform:scale(1.045);filter:saturate(1.1) brightness(1.06)}
 .tv-card-art::after{
