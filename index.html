@@ -13,11 +13,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="시티라운지">
-<title>시티 라운지 · CITY LOUNGE</title>
+<meta name="apple-mobile-web-app-title" content="나이트시티">
+<title>나이트 시티 · NIGHT CITY</title>
 <style>
 /* ============================================================
-   시티 라운지 (City Lounge) — single-file personal hub
+   나이트 시티 (City Lounge) — single-file personal hub
    ============================================================ */
 :root{
   --ink:#F8EFE6;
@@ -2502,21 +2502,21 @@ html[data-time="cyber"]{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:center 55%;
   opacity:0;transition:opacity 1.6s ease;
-  filter:saturate(1.16) contrast(1.06) brightness(.76);
+  filter:saturate(1.12) contrast(1.04) brightness(1.04);
   will-change:opacity;
 }
 .cyber-v.is-on{opacity:1}
 .cyber-veil{
   position:absolute;inset:0;pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(3,5,14,.94) 0%,rgba(4,7,18,.72) 34%,rgba(3,5,12,.80) 66%,rgba(3,5,12,.95) 100%),
-    radial-gradient(1100px 760px at 50% 42%, rgba(2,4,12,.62), rgba(2,4,12,.18) 58%, transparent 78%),
+    linear-gradient(180deg,rgba(3,5,14,.42) 0%,rgba(4,7,18,.10) 26%,rgba(3,5,12,.13) 58%,rgba(3,5,12,.56) 100%),
+    radial-gradient(1100px 760px at 50% 42%, rgba(2,4,12,.24), rgba(2,4,12,.04) 58%, transparent 80%),
     radial-gradient(940px 640px at 16% -8%, rgba(0,245,255,.16), transparent 62%),
     radial-gradient(820px 560px at 88% 6%, rgba(255,42,133,.15), transparent 66%),
     radial-gradient(1200px 700px at 50% 108%, rgba(139,92,246,.18), transparent 68%);
 }
 .cyber-grid{
-  position:absolute;inset:0;pointer-events:none;opacity:.55;
+  position:absolute;inset:0;pointer-events:none;opacity:.30;
   background-image:
     repeating-linear-gradient(90deg, rgba(0,245,255,.10) 0 1px, transparent 1px 92px),
     repeating-linear-gradient(0deg, rgba(0,245,255,.075) 0 1px, transparent 1px 92px);
@@ -2524,7 +2524,7 @@ html[data-time="cyber"]{
   mask-image:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.35) 66%,#000 100%);
 }
 .cyber-scan{
-  position:absolute;inset:0;pointer-events:none;opacity:.30;
+  position:absolute;inset:0;pointer-events:none;opacity:.13;
   background:repeating-linear-gradient(180deg, rgba(190,240,255,.055) 0 1px, transparent 1px 3px);
 }
 /* 사이버 테마에서만 백드롭·관련 효과가 보인다 */
@@ -2538,10 +2538,11 @@ html.lite .cyber-stage{
   background:#060712 url("bg-03-campus.jpg") center/cover no-repeat;
 }
 html.lite .cyber-grid,html.lite .cyber-scan{display:none}
-html.lite .cyber-veil{background:linear-gradient(180deg,rgba(3,5,14,.94) 0%,rgba(4,7,18,.86) 40%,rgba(3,5,12,.96) 100%)}
+html.lite .panel,html.lite .mcal,html.lite .view-body,html.lite .view-bar{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html.lite .cyber-veil{background:linear-gradient(180deg,rgba(3,5,14,.50) 0%,rgba(4,7,18,.18) 32%,rgba(3,5,12,.22) 64%,rgba(3,5,12,.60) 100%)}
 
 /* ---------- 기본 타이포·컨트롤 ---------- */
-html[data-time="cyber"] .kicker{color:rgba(0,245,255,.72);letter-spacing:.36em}
+html[data-time="cyber"] .kicker{color:rgba(160,240,255,.95);letter-spacing:.36em;text-shadow:0 2px 12px rgba(0,0,0,.92),0 0 20px rgba(0,245,255,.35)}
 html[data-time="cyber"] .title{
   color:#F2FEFF;
   text-shadow:0 0 18px rgba(0,245,255,.55),0 0 46px rgba(255,42,133,.28),0 2px 26px rgba(0,0,0,.6);
@@ -2551,7 +2552,7 @@ html[data-time="cyber"] .clock{
   color:#F4FEFF;
   text-shadow:0 0 22px rgba(0,245,255,.55),0 0 70px rgba(139,92,246,.34),0 0 120px rgba(255,42,133,.18);
 }
-html[data-time="cyber"] .clock-meta{color:rgba(190,226,244,.66)}
+html[data-time="cyber"] .clock-meta{color:rgba(210,240,252,.90);text-shadow:0 2px 12px rgba(0,0,0,.92),0 0 10px rgba(0,0,0,.6)}
 
 html[data-time="cyber"] .enter{
   border:1px solid rgba(0,245,255,.55);
@@ -2580,7 +2581,7 @@ html[data-time="cyber"] .portal:hover{border-color:rgba(255,42,133,.78);box-shad
 html[data-time="cyber"] .portal::before{background:#FF2A85;box-shadow:0 0 10px 2px rgba(255,42,133,.75)}
 html[data-time="cyber"] .portal i{color:rgba(255,42,133,.8)}
 html[data-time="cyber"] .portal-arrow{color:#FF2A85}
-html[data-time="cyber"] .local-note{color:rgba(170,206,228,.6)}
+html[data-time="cyber"] .local-note{color:rgba(200,230,244,.82);text-shadow:0 2px 10px rgba(0,0,0,.9)}
 
 html[data-time="cyber"] .fortune{
   border:1px solid rgba(0,245,255,.16);
@@ -2591,13 +2592,13 @@ html[data-time="cyber"] .fortune-tag{color:rgba(0,245,255,.8)}
 html[data-time="cyber"] .fortune-tag::before{background:linear-gradient(90deg,transparent,rgba(0,245,255,.6))}
 html[data-time="cyber"] .fortune-tag::after{background:linear-gradient(90deg,rgba(0,245,255,.6),transparent)}
 html[data-time="cyber"] .fortune-text{color:#E6FCFF;text-shadow:0 0 18px rgba(0,245,255,.22)}
-html[data-time="cyber"] .who{color:#C9E8F5}
+html[data-time="cyber"] .who{color:#DCF2FC;text-shadow:0 2px 10px rgba(0,0,0,.85)}
 html[data-time="cyber"] .who b{color:#F2FEFF;text-shadow:0 0 14px rgba(0,245,255,.4)}
 html[data-time="cyber"] .who .bar{color:rgba(0,245,255,.45)}
 
 /* ---------- 상단 바 ---------- */
 html[data-time="cyber"] .topbar{
-  background:linear-gradient(180deg,rgba(5,8,20,.92),rgba(5,8,20,.62));
+  background:linear-gradient(180deg,rgba(5,8,20,.82),rgba(5,8,20,.50));
   border-bottom:1px solid rgba(0,245,255,.20);
   box-shadow:0 1px 0 rgba(0,245,255,.10),0 22px 40px -36px #000;
 }
@@ -2635,7 +2636,7 @@ html[data-time="cyber"] .back:hover{color:#F0FDFF;border-color:rgba(0,245,255,.6
 /* ---------- 스트립 ---------- */
 html[data-time="cyber"] .strip{
   border-bottom:1px solid rgba(0,245,255,.10);
-  background:linear-gradient(180deg,rgba(6,10,24,.72),rgba(5,8,18,.42));
+  background:linear-gradient(180deg,rgba(6,10,24,.70),rgba(5,8,18,.40));
   color:rgba(190,226,244,.72);
 }
 html[data-time="cyber"] .strip .who-name{color:#E9FCFF}
@@ -2653,10 +2654,12 @@ html[data-time="cyber"] .strip-smart:hover{color:#fff;border-color:rgba(255,42,1
 /* ---------- 카드/패널 ---------- */
 html[data-time="cyber"] .panel{
   border-radius:3px;
-  border:1px solid color-mix(in srgb,var(--sec,var(--cy-1)) 34%,rgba(0,245,255,.12));
+  border:1px solid color-mix(in srgb,var(--sec,var(--cy-1)) 55%,rgba(0,245,255,.10));
   background:
-    radial-gradient(120% 150% at 3% 0%, color-mix(in srgb,var(--sec,var(--cy-1)) 15%,transparent), transparent 52%),
-    linear-gradient(158deg,rgba(9,14,34,.94),rgba(6,9,22,.965) 56%,rgba(4,6,15,.975));
+    radial-gradient(160% 220% at 0% 0%, color-mix(in srgb,var(--sec,var(--cy-1)) 26%,transparent), transparent 58%),
+    linear-gradient(158deg,rgba(6,7,18,.86),rgba(6,8,20,.84) 56%,rgba(5,7,17,.89));
+  backdrop-filter:blur(12px) saturate(1.2);
+  -webkit-backdrop-filter:blur(12px) saturate(1.2);
   box-shadow:
     inset 0 0 0 1px rgba(0,245,255,.05),
     inset 0 1px 0 color-mix(in srgb,var(--sec,var(--cy-1)) 26%,transparent),
@@ -2681,20 +2684,27 @@ html[data-time="cyber"] .panel:hover{
     inset 0 1px 0 color-mix(in srgb,var(--sec,var(--cy-1)) 44%,transparent),
     0 0 30px -16px color-mix(in srgb,var(--sec,var(--cy-1)) 90%,transparent);
 }
-html[data-time="cyber"] .panel.is-collapsed{border-color:color-mix(in srgb,var(--sec,var(--cy-1)) 26%,transparent)}
+html[data-time="cyber"] .panel.is-collapsed{
+  border-color:color-mix(in srgb,var(--sec,var(--cy-1)) 58%,transparent);
+  border-left:3px solid color-mix(in srgb,var(--sec,var(--cy-1)) 82%,transparent);
+  background:
+    linear-gradient(90deg,color-mix(in srgb,var(--sec,var(--cy-1)) 14%,transparent),transparent 42%),
+    radial-gradient(120% 150% at 3% 0%, color-mix(in srgb,var(--sec,var(--cy-1)) 20%,transparent), transparent 54%),
+    linear-gradient(158deg,rgba(6,7,18,.86),rgba(6,8,20,.84) 56%,rgba(5,7,17,.89));
+}
 
 html[data-time="cyber"] .p-title{color:#F2FEFF;letter-spacing:.22em}
 html[data-time="cyber"] .p-title .num{color:color-mix(in srgb,var(--sec,var(--cy-1)) 92%,#fff)}
 html[data-time="cyber"] .p-sub{color:rgba(170,206,228,.62)}
-html[data-time="cyber"] .p-line{background:linear-gradient(90deg,color-mix(in srgb,var(--sec,var(--cy-1)) 60%,transparent),transparent)}
+html[data-time="cyber"] .p-line{background:linear-gradient(90deg,color-mix(in srgb,var(--sec,var(--cy-1)) 82%,transparent),transparent)}
 html[data-time="cyber"] .p-tag{color:rgba(180,216,236,.55);border-color:rgba(0,245,255,.12);background:rgba(0,245,255,.05);border-radius:2px}
 html[data-time="cyber"] .p-toggle{
   border-radius:2px;
   color:color-mix(in srgb,var(--sec,var(--cy-1)) 88%,#fff);
-  border-color:color-mix(in srgb,var(--sec,var(--cy-1)) 38%,transparent);
-  background:color-mix(in srgb,var(--sec,var(--cy-1)) 12%,transparent);
+  border-color:color-mix(in srgb,var(--sec,var(--cy-1)) 58%,transparent);
+  background:color-mix(in srgb,var(--sec,var(--cy-1)) 16%,transparent);
 }
-html[data-time="cyber"] .pv{color:rgba(200,232,246,.8);border-color:rgba(0,245,255,.12);background:rgba(0,245,255,.05);border-radius:2px}
+html[data-time="cyber"] .pv{color:rgba(212,238,250,.88);border-color:color-mix(in srgb,var(--sec,var(--cy-1)) 30%,transparent);background:color-mix(in srgb,var(--sec,var(--cy-1)) 10%,rgba(4,8,20,.4));border-radius:2px}
 html[data-time="cyber"] .pv b{color:#F0FDFF}
 html[data-time="cyber"] .pv-hint{color:rgba(170,206,228,.5)}
 html[data-time="cyber"] .p-caret{color:inherit}
@@ -2721,7 +2731,9 @@ html[data-time="cyber"] .t-go{color:var(--ac,var(--cy-1))}
 /* ---------- 월간 캘린더 ---------- */
 html[data-time="cyber"] .mcal{
   border-radius:3px;border:1px solid rgba(0,245,255,.18);
-  background:linear-gradient(158deg,rgba(9,14,34,.94),rgba(6,9,22,.965));
+  background:linear-gradient(158deg,rgba(6,7,18,.86),rgba(5,8,20,.84));
+  backdrop-filter:blur(12px) saturate(1.2);
+  -webkit-backdrop-filter:blur(12px) saturate(1.2);
   box-shadow:inset 0 1px 0 rgba(0,245,255,.14),0 22px 40px -34px #000;
 }
 html[data-time="cyber"] .mcal-title{color:#F2FEFF;letter-spacing:.2em}
@@ -2766,13 +2778,17 @@ html[data-time="cyber"] .dd-del:hover{color:#fff;background:rgba(255,42,133,.6)}
 
 /* ---------- 소제목 전용 화면 ---------- */
 html[data-time="cyber"] .view-bar{
-  background:linear-gradient(180deg,rgba(6,10,24,.90),rgba(5,8,18,.66));
+  background:linear-gradient(180deg,rgba(6,8,22,.82),rgba(5,7,17,.56));
+  backdrop-filter:blur(8px) saturate(1.1);
+  -webkit-backdrop-filter:blur(8px) saturate(1.1);
   border-bottom:1px solid rgba(0,245,255,.16);
 }
 html[data-time="cyber"] .view-body{
   border:1px solid rgba(0,245,255,.18);
   border-radius:3px;
-  background:linear-gradient(158deg,rgba(9,14,34,.95),rgba(5,8,20,.965));
+  background:linear-gradient(158deg,rgba(6,7,18,.87),rgba(5,7,17,.90));
+  backdrop-filter:blur(12px) saturate(1.2);
+  -webkit-backdrop-filter:blur(12px) saturate(1.2);
   box-shadow:inset 0 1px 0 rgba(0,245,255,.16),0 26px 50px -40px #000;
 }
 html[data-time="cyber"] .v-h1{color:#F2FEFF;text-shadow:0 0 20px rgba(0,245,255,.4),0 4px 26px rgba(0,0,0,.8)}
@@ -2897,12 +2913,133 @@ html[data-time="cyber"] .intro{position:relative}
 html[data-time="cyber"] .intro::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(58% 52% at 50% 40%, rgba(3,5,14,.80), rgba(3,5,14,.34) 62%, transparent 82%),
-    linear-gradient(180deg, rgba(3,5,14,.55) 0%, transparent 26%, transparent 74%, rgba(3,5,14,.62) 100%);
+    radial-gradient(60% 54% at 50% 42%, rgba(3,5,14,.50), rgba(3,5,14,.14) 62%, transparent 86%),
+    linear-gradient(180deg, rgba(3,5,14,.46) 0%, transparent 22%, transparent 74%, rgba(3,5,14,.54) 100%);
 }
 html[data-time="cyber"] .intro-inner{position:relative;z-index:1}
 html[data-time="cyber"] .title{text-shadow:0 0 22px rgba(0,245,255,.6),0 0 52px rgba(255,42,133,.34),0 3px 30px rgba(0,0,0,.92),0 0 6px rgba(0,0,0,.8)}
 html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
+
+
+/* ---------- 허브: 01~05 세로 1열 + 카드별 신규 네온 액센트 ---------- */
+html[data-time="cyber"] .deck{max-width:1200px}
+html[data-time="cyber"] .deck > .panel{grid-column:1/-1 !important}
+html[data-time="cyber"] .deck > .mcal{grid-column:1/-1}
+html[data-time="cyber"] .panel[data-name="MEDIA"]{--sec:#38BDF8 !important}
+html[data-time="cyber"] .panel[data-name="GAMING"]{--sec:#00FFA3 !important}
+html[data-time="cyber"] .panel[data-name="CAMPUS & SCHEDULE"]{--sec:#FF7A1A !important}
+html[data-time="cyber"] .panel[data-name="D-DAY & TASKS"]{--sec:#B56BFF !important}
+html[data-time="cyber"] .panel[data-name="AI & TOOLS"]{--sec:#FF2A7A !important}
+@media (max-width:700px){
+  html[data-time="cyber"] .deck{padding-left:14px;padding-right:14px}
+}
+
+/* ---------- 네온 테마 소형 텍스트 가독성(밝아진 야경 위에서) ---------- */
+html[data-time="cyber"] .dh-txt{color:rgba(222,244,254,.9)}
+html[data-time="cyber"] .dh-txt b{color:#38BDF8}
+html[data-time="cyber"] .dh-sub{color:rgba(200,230,246,.8)}
+html[data-time="cyber"] .dh-line{background:linear-gradient(90deg,transparent,rgba(56,189,248,.6),transparent)}
+html[data-time="cyber"] .deck-hint{color:rgba(214,240,252,.9)}
+html[data-time="cyber"] .deck-hint *{text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 22px rgba(0,0,0,.75)}
+html[data-time="cyber"] .p-sub{color:rgba(196,226,242,.82)}
+html[data-time="cyber"] .p-tag{color:rgba(200,230,246,.8);border-color:rgba(0,245,255,.2);background:rgba(0,245,255,.08)}
+html[data-time="cyber"] .mcal-sub{color:rgba(196,226,242,.8)}
+html[data-time="cyber"] .mcal-month{color:rgba(196,226,242,.72)}
+html[data-time="cyber"] .mcal-dow span{color:rgba(190,222,240,.7)}
+html[data-time="cyber"] .foot{color:rgba(196,226,242,.66);text-shadow:0 2px 10px rgba(0,0,0,.8)}
+html[data-time="cyber"] .strip-right{color:rgba(200,230,246,.72)}
+/* ---------- 전용 화면: 상단 스크림 + 히어로 텍스트 대비 ---------- */
+html[data-time="cyber"] .view::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:360px;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(3,5,14,.88) 0%,rgba(3,5,14,.62) 34%,rgba(3,5,14,.26) 68%,transparent 100%);
+}
+html[data-time="cyber"] .v-h1{text-shadow:0 0 24px rgba(0,245,255,.45),0 4px 30px rgba(0,0,0,.95),0 2px 8px rgba(0,0,0,.9)}
+html[data-time="cyber"] .v-kicker{color:rgba(255,90,160,.98);text-shadow:0 2px 14px rgba(0,0,0,.95)}
+html[data-time="cyber"] .v-hero .v-sub{color:rgba(216,240,252,.92);text-shadow:0 2px 12px rgba(0,0,0,.92)}
+
+/* ============================================================
+   NEON ICON SYSTEM — 각진 HUD 칩 + 시안/마젠타 듀오톤
+   ============================================================ */
+:root{--n2:#E97C50}
+html[data-time="cyber"]{--n2:#FF2A85}
+
+.ti{stroke-width:1.55;stroke-linecap:square;stroke-linejoin:miter}
+html[data-time="cyber"] .tile .ti{
+  width:32px;height:32px;padding:7px;box-sizing:content-box;opacity:1;
+  stroke:color-mix(in srgb,var(--ac,var(--cy-1)) 84%,#EAFEFF);
+  background:
+    radial-gradient(120% 130% at 0% 0%, color-mix(in srgb,var(--ac,var(--cy-1)) 32%,transparent), transparent 66%),
+    linear-gradient(150deg,rgba(9,17,38,.92),rgba(4,7,17,.95));
+  border:1px solid color-mix(in srgb,var(--ac,var(--cy-1)) 48%,transparent);
+  clip-path:polygon(0 7px,7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px));
+  filter:drop-shadow(0 0 7px color-mix(in srgb,var(--ac,var(--cy-1)) 44%,transparent));
+  transition:filter .25s ease,background .25s ease,border-color .25s ease;
+}
+html[data-time="cyber"] .tile:hover .ti{filter:drop-shadow(0 0 13px color-mix(in srgb,var(--ac,var(--cy-1)) 75%,transparent))}
+html[data-time="cyber"] .tile.h .ti,
+html[data-time="cyber"] .tile.wide .ti,
+html[data-time="cyber"] .tile.ai .ti{width:26px;height:26px;padding:6px}
+
+/* 링크 알약 — 점(•) 대신 항목별 네온 심볼 */
+.pvi{width:12px;height:12px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter}
+html[data-time="cyber"] .pv::before{display:none}
+html[data-time="cyber"] .pv{gap:5px;padding:3px 8px 2px;color:rgba(205,236,248,.86)}
+html[data-time="cyber"] .pv .pvi{stroke:color-mix(in srgb,var(--sec,var(--cy-1)) 88%,#fff);
+  filter:drop-shadow(0 0 4px color-mix(in srgb,var(--sec,var(--cy-1)) 70%,transparent))}
+
+/* 타일 외부링크 화살표 */
+.t-go{display:inline-flex;align-items:center}
+.tgo-i{width:12px;height:12px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:square}
+
+/* 뒤로가기 화살표 */
+.vbi{width:13px;height:13px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9;transform:scaleX(-1)}
+
+/* 상단바 테마·경량·BGM 아이콘 */
+.th-ic{display:inline-flex;align-items:center;justify-content:center}
+.th-ic svg{width:13px;height:13px;display:block;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter}
+.th-ic-cy{display:none;align-items:center;justify-content:center}
+.th-ic-cy svg{width:13px;height:13px;display:block;stroke:currentColor;fill:none;stroke-width:1.6}
+html[data-time="cyber"] #thCycleIc{display:none}
+html[data-time="cyber"] .th-ic-cy{display:inline-flex;color:#00F5FF}
+.lite-btn .bolt{width:13px;height:13px;display:block;stroke:currentColor;fill:none}
+.lite-btn .bolt use{fill:currentColor}
+
+.bgm-eq{display:inline-flex;align-items:center;justify-content:center;width:16px;height:15px}
+.bgm-eq svg{width:15px;height:14px;display:block;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:square}
+.bgm[data-playing="1"] .bgm-eq{animation:bgmPulse 1.5s ease-in-out infinite alternate}
+@keyframes bgmPulse{from{opacity:.5}to{opacity:1}}
+
+/* 날씨 — 테마별 이모지 유지, 사이버 테마에서는 네온 글리프 */
+.wxi{width:15px;height:15px;display:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:square}
+html[data-time="cyber"] .wx-ic{display:none}
+html[data-time="cyber"] .wxi{display:block;color:rgba(0,245,255,.92)}
+
+/* 인트로: 시작하기 / 포털 */
+.enter-arrow{display:inline-flex;align-items:center}
+.enter-arrow svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:square}
+.portal-ic{display:inline-flex;align-items:center;justify-content:center;color:var(--gold)}
+.portal-ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linejoin:miter}
+.portal-arrow{display:inline-flex;align-items:center}
+.portal-arrow svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:square}
+html[data-time="cyber"] .portal-ic{color:#FF2A85;filter:drop-shadow(0 0 6px rgba(255,42,133,.8))}
+
+/* 인트로 타이틀 엠블럼 */
+.emblem{display:none}
+html[data-time="cyber"] .emblem{display:flex;justify-content:center;margin:0 0 10px}
+html[data-time="cyber"] .emblem svg{
+  width:44px;height:44px;stroke:#9FF8FF;fill:none;stroke-width:1.25;
+  filter:drop-shadow(0 0 10px rgba(0,245,255,.65)) drop-shadow(0 0 24px rgba(255,42,133,.45));
+  animation:emblemHalo 4.5s ease-in-out infinite alternate;
+}
+@keyframes emblemHalo{from{opacity:.82}to{opacity:1}}
+@media (max-width:700px){
+  html[data-time="cyber"] .emblem{margin:-2px 0 6px}
+  html[data-time="cyber"] .emblem svg{width:34px;height:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-time="cyber"] .emblem svg{animation:none}
+  .bgm[data-playing="1"] .bgm-eq{animation:none}
+}
 
 </style>
 <script>
@@ -2938,26 +3075,26 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
 </div>
 
 <!-- ======================= BGM ======================= -->
-<!-- Rosa Walton — I Really Want to Stay At Your House · Cyberpunk Edit (0.86x slowed + 리버브, -14 LUFS) -->
+<!-- Samuel Kim — I Really Want To Stay At Your House (deadrose slowed + reverb) · -15 LUFS, 128kbps, 2.5s in / 4s out 페이드 루프 -->
 <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
 <div class="bgm-host bgm-host-intro" id="bgmHostIntro">
   <button class="lite-btn" id="liteBtn" type="button" aria-pressed="false" aria-label="경량 모드 켜기" title="경량 모드 — 배경 효과를 줄여 저사양 노트북에서도 부드럽게">
-    <span class="bolt" aria-hidden="true">⚡</span><span class="lite-txt">경량</span>
+    <svg class="bolt" aria-hidden="true"><use href="#n-bolt"/></svg><span class="lite-txt">경량</span>
   </button>
   <div class="theme-ctl" id="themeCtl" role="group" aria-label="테마 선택">
-    <button class="th-btn th-cyber" type="button" data-theme-set="cyber" aria-pressed="true" title="사이버펑크 네온 테마 (기본)" aria-label="사이버펑크 테마"><span class="th-ic" aria-hidden="true">◈</span><span class="th-lbl">사이버</span></button>
-    <button class="th-btn th-auto" type="button" data-theme-set="auto" aria-pressed="false" title="현재 시각에 맞춰 자동">자동</button>
-    <button class="th-btn" type="button" data-theme-set="sunrise" aria-pressed="false" title="일출 테마" aria-label="일출 테마"><span class="th-ic" aria-hidden="true">🌅</span><span class="th-lbl">일출</span></button>
-    <button class="th-btn" type="button" data-theme-set="noon" aria-pressed="false" title="정오 테마" aria-label="정오 테마"><span class="th-ic" aria-hidden="true">☀️</span><span class="th-lbl">정오</span></button>
-    <button class="th-btn" type="button" data-theme-set="sunset" aria-pressed="false" title="일몰 테마" aria-label="일몰 테마"><span class="th-ic" aria-hidden="true">🌆</span><span class="th-lbl">일몰</span></button>
-    <button class="th-btn" type="button" data-theme-set="night" aria-pressed="false" title="심야 테마" aria-label="심야 테마"><span class="th-ic" aria-hidden="true">🌃</span><span class="th-lbl">심야</span></button>
+    <button class="th-btn th-cyber" type="button" data-theme-set="cyber" aria-pressed="true" title="사이버펑크 네온 테마 (기본)" aria-label="사이버펑크 테마"><span class="th-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-cyber"/></svg></span><span class="th-lbl">사이버</span></button>
+    <button class="th-btn th-auto" type="button" data-theme-set="auto" aria-pressed="false" title="현재 시각에 맞춰 자동"><span class="th-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-auto"/></svg></span><span class="th-lbl">자동</span></button>
+    <button class="th-btn" type="button" data-theme-set="sunrise" aria-pressed="false" title="일출 테마" aria-label="일출 테마"><span class="th-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-sunrise"/></svg></span><span class="th-lbl">일출</span></button>
+    <button class="th-btn" type="button" data-theme-set="noon" aria-pressed="false" title="정오 테마" aria-label="정오 테마"><span class="th-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-noon"/></svg></span><span class="th-lbl">정오</span></button>
+    <button class="th-btn" type="button" data-theme-set="sunset" aria-pressed="false" title="일몰 테마" aria-label="일몰 테마"><span class="th-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-sunset"/></svg></span><span class="th-lbl">일몰</span></button>
+    <button class="th-btn" type="button" data-theme-set="night" aria-pressed="false" title="심야 테마" aria-label="심야 테마"><span class="th-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-night"/></svg></span><span class="th-lbl">심야</span></button>
   </div>
   <button class="th-cycle" id="thCycle" type="button" aria-label="테마 바꾸기">
-    <span class="th-ic" id="thCycleIc" aria-hidden="true">◈</span><span id="thCycleTxt">사이버</span>
+    <span class="th-ic" id="thCycleIc" aria-hidden="true">◈</span><span class="th-ic-cy" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-cyber"/></svg></span><span id="thCycleTxt">사이버</span>
   </button>
   <div class="bgm" id="bgmBar" data-on="1" data-playing="0">
-    <button class="bgm-btn" id="bgmToggle" type="button" aria-pressed="true" aria-label="배경 음악 끄기" title="Rosa Walton - I Really Want to Stay At Your House (Cyberpunk Edit) · 배경 음악 켜기 / 끄기" data-track="Rosa Walton - I Really Want to Stay At Your House (Cyberpunk Edit)">
-      <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <button class="bgm-btn" id="bgmToggle" type="button" aria-pressed="true" aria-label="배경 음악 끄기" title="Samuel Kim - I Really Want To Stay At Your House (slowed + reverb) · 배경 음악 켜기 / 끄기" data-track="Samuel Kim - I Really Want To Stay At Your House (slowed + reverb)">
+      <span class="bgm-eq" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-wave"/></svg></span>
       <span class="bgm-label" aria-hidden="true">BGM</span>
       <span class="bgm-state" id="bgmState" aria-hidden="true">ON</span>
     </button>
@@ -3130,12 +3267,54 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
   <symbol id="i-burst" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.4l15.6 9.2M19.8 7.4 4.2 16.6"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
+<!-- ======================= NEON ICON SPRITE (cyberpunk duo-tone) ======================= -->
+<svg width="0" height="0" style="position:absolute;left:-9999px" aria-hidden="true" focusable="false">
+  <!-- 미디어 -->
+  <symbol id="n-yt" viewBox="0 0 24 24"><path d="M4 6.2h12l4 4v7.6H4z"/><path d="M16 6.2 20 10.2" stroke="var(--n2)"/><path d="M10 9.6 15.2 12 10 14.4z" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-play" viewBox="0 0 24 24"><path d="M12 3.4 20.2 8.2v7.6L12 20.6 3.8 15.8V8.2z"/><path d="M10.2 8.8 15.4 12l-5.2 3.2z" fill="var(--n2)" stroke="none"/><path d="M3.8 8.2 12 12.8l8.2-4.6" opacity=".55"/></symbol>
+  <symbol id="n-box" viewBox="0 0 24 24"><path d="M12 3 20 7.6v8.8L12 21 4 16.4V7.6z"/><path d="M4 7.6 12 12.2l8-4.6M12 12.2V21" opacity=".7"/><path d="M8 5.3l8 4.6v4.4L8 9.9z" stroke="var(--n2)" fill="none" opacity=".95"/></symbol>
+  <symbol id="n-pad" viewBox="0 0 24 24"><path d="M6.6 7.8h10.8l3 3.6-1.8 6.4-3.4-2.2H8.8l-3.4 2.2L3.6 11.4z"/><path d="M8 10.9v3M6.5 12.4h3" stroke="var(--n2)"/><circle cx="15.6" cy="11.6" r="1.1" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-hook" viewBox="0 0 24 24"><path d="M15.6 3v6.4a5.6 5.6 0 0 1-11.2 0"/><path d="M4.4 9.4 2.8 12.9M4.4 9.4l3.2-.6"/><path d="M18.4 3h-4.6" stroke="var(--n2)"/><circle cx="15.6" cy="3" r="1.2" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-helmet" viewBox="0 0 24 24"><path d="M12 3.6c-3.7 0-6.6 3-6.6 6.6v3h13.2v-3c0-3.6-3-6.6-6.6-6.6z"/><path d="M5.4 13.2h13.2l-1.2 3.6H6.6z" stroke="var(--n2)"/><path d="M9 20.6h6M12 16.8v3.8" opacity=".8"/></symbol>
+  <symbol id="n-tent" viewBox="0 0 24 24"><path d="M12 3.4 2.4 20.6h19.2z"/><path d="M9.2 20.6c0-3 1.2-5.2 2.8-5.2s2.8 2.2 2.8 5.2" stroke="var(--n2)"/><path d="M12 3.4v6" opacity=".5"/></symbol>
+  <symbol id="n-cube" viewBox="0 0 24 24"><path d="M12 2.8 20.4 7.4v9.2L12 21.2 3.6 16.6V7.4z"/><path d="M3.6 7.4 12 12l8.4-4.6M12 12v9.2" stroke="var(--n2)" opacity=".85"/><path d="M7.8 5.1 12 7.4l4.2-2.3" opacity=".55"/></symbol>
+  <symbol id="n-sword" viewBox="0 0 24 24"><path d="M13.2 8.4 20.8 2.8l.4.4-5.6 7.6z"/><path d="M12 7.2 16.8 12"/><path d="M8.2 12.4 11.6 15.8" stroke="var(--n2)"/><path d="M9.6 14.2 4.4 19.4l1 1 5.2-5.2z" opacity=".75"/></symbol>
+  <symbol id="n-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="4.2" stroke="var(--n2)"/><path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4"/><circle cx="12" cy="12" r="1.3" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-chart" viewBox="0 0 24 24"><path d="M3.4 20.6h17.2"/><path d="M6.4 20.6v-5.2M11 20.6V9.4M15.6 20.6v-7"/><path d="M19.8 20.6v-9.4" stroke="var(--n2)"/><path d="M5.4 10.4 10 6.6l3.4 2.2 4.4-4" stroke="var(--n2)" opacity=".9"/></symbol>
+  <!-- 캠퍼스 -->
+  <symbol id="n-school" viewBox="0 0 24 24"><path d="M2.8 20.8h18.4"/><path d="M5.4 20.8V9.2L12 3.6l6.6 5.6v11.2"/><path d="M9.4 20.8v-6.2h5.2v6.2" stroke="var(--n2)"/><path d="M12 3.6v5" opacity=".5"/></symbol>
+  <symbol id="n-screen" viewBox="0 0 24 24"><path d="M3.2 4.8h17.6v11.4H3.2z"/><path d="M8.4 20.6h7.2M12 16.2v4.4"/><path d="M6.6 8.4h6.2M6.6 11.6h3.4" stroke="var(--n2)"/></symbol>
+  <symbol id="n-drive" viewBox="0 0 24 24"><path d="M9.8 3.4h4.4l6.2 10.4-2.6 4.4H5.8l-2.6-4.4z"/><path d="M9.8 3.4 6.2 9.4M14.2 3.4l3.6 6" opacity=".6"/><path d="M10.4 9.6h3.2L12 12.4z" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-chat" viewBox="0 0 24 24"><path d="M20.4 4.6v9.6l-4.2 3.4H9.4L4.6 20.6l1.2-3.8H3.6V4.6z"/><circle cx="8.4" cy="9.4" r="1.1" fill="var(--n2)" stroke="none"/><circle cx="12" cy="9.4" r="1.1" fill="var(--n2)" stroke="none"/><circle cx="15.6" cy="9.4" r="1.1" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-grid" viewBox="0 0 24 24"><path d="M3.4 3.4h17.2v17.2H3.4z"/><path d="M3.4 9.2h17.2M3.4 15h17.2M9.4 3.4v17.2M15 3.4v17.2" opacity=".65"/><path d="M9.4 9.2h5.6v5.8H9.4z" stroke="var(--n2)"/></symbol>
+  <symbol id="n-cal" viewBox="0 0 24 24"><path d="M3.6 5.6h16.8v15H3.6z"/><path d="M3.6 10.2h16.8" stroke="var(--n2)"/><path d="M7.6 3.2v4M16.4 3.2v4" opacity=".8"/><path d="M7.2 13.6h3M13.6 13.6h3M7.2 17.2h3" opacity=".7"/></symbol>
+  <symbol id="n-note" viewBox="0 0 24 24"><path d="M4.4 4.4h11l4.2 4.2v11H4.4z"/><path d="M15.4 4.4v4.2h4.2" stroke="var(--n2)"/><path d="M7.6 12.4h8M7.6 15.8h5" opacity=".75"/></symbol>
+  <!-- AI -->
+  <symbol id="n-spark" viewBox="0 0 24 24"><path d="M11.4 2.8 13.4 8.4l5.6 2-5.6 2-2 5.6-2-5.6-5.6-2 5.6-2z"/><path d="M18.4 15.2l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-burst" viewBox="0 0 24 24"><path d="M12 2.6v18.8M3.4 7.2l17.2 9.6M20.6 7.2 3.4 16.8"/><circle cx="12" cy="12" r="2.2" stroke="var(--n2)"/><circle cx="12" cy="12" r=".9" fill="var(--n2)" stroke="none"/></symbol>
+  <!-- 컨트롤 -->
+  <symbol id="n-bolt" viewBox="0 0 24 24"><path d="M13.8 2.4 6.2 13.6h4.4l-1.4 8 8-11.4h-4.6z" fill="currentColor" stroke="none"/><path d="M13.8 2.4 6.2 13.6h4.4" stroke="var(--n2)" fill="none"/></symbol>
+  <symbol id="n-wave" viewBox="0 0 24 24"><path d="M5.4 9.6v4.8M9.4 6.2v11.6M13.4 8.4v7.2M17.4 10.6v2.8" stroke="currentColor"/><path d="M9.4 6.2v11.6" stroke="var(--n2)"/></symbol>
+  <symbol id="n-cyber" viewBox="0 0 24 24"><path d="M12 2.6 21 12l-9 9.4L3 12z"/><path d="M12 7.2 16.6 12 12 16.8 7.4 12z" stroke="var(--n2)"/><circle cx="12" cy="12" r="1" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-auto" viewBox="0 0 24 24"><path d="M20.2 12a8.2 8.2 0 1 1-2.6-6"/><path d="M20.4 3.4v3.4h-3.4" stroke="var(--n2)"/><circle cx="12" cy="12" r="1.3" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-sunrise" viewBox="0 0 24 24"><path d="M2.6 18.8h18.8"/><path d="M7.2 18.8a4.8 4.8 0 0 1 9.6 0"/><path d="M12 5.2v3.2M5.6 8.4 7.6 10.4M18.4 8.4l-2 2" opacity=".8"/><path d="M7.2 18.8a4.8 4.8 0 0 1 9.6 0" stroke="var(--n2)" transform="translate(0,0)" opacity=".0"/></symbol>
+  <symbol id="n-noon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.6v2.8M12 18.6v2.8M2.6 12h2.8M18.6 12h2.8M5.4 5.4l2 2M16.6 16.6l2 2M18.6 5.4l-2 2M7.4 16.6l-2 2"/><circle cx="12" cy="12" r="1.2" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-sunset" viewBox="0 0 24 24"><path d="M2.6 18.8h18.8"/><path d="M7.2 18.8a4.8 4.8 0 0 1 9.6 0" stroke="var(--n2)"/><path d="M12 3.4v4.2M13.4 6.2 12 7.8 10.6 6.2" opacity=".8"/><path d="M5.6 15.4 7.2 13.8M18.4 15.4l-1.6-1.6" opacity=".6"/></symbol>
+  <symbol id="n-night" viewBox="0 0 24 24"><path d="M20 15.6A8.6 8.6 0 0 1 8.4 4a8.6 8.6 0 1 0 11.6 11.6z"/><path d="M17.6 4.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-arrow" viewBox="0 0 24 24"><path d="M3.8 12h15.4M13.4 6.2 19.2 12l-5.8 5.8" stroke-width="1.9"/><path d="M3.8 12h5.4" stroke="var(--n2)"/></symbol>
+  <symbol id="n-ne" viewBox="0 0 24 24"><path d="M6.4 17.6 17.6 6.4M9.8 6.4h7.8v7.8" stroke-width="1.8"/><path d="M6.4 17.6l3-3" stroke="var(--n2)"/></symbol>
+  <symbol id="n-wx" viewBox="0 0 24 24"><path d="M7.2 17.6h9.4a3.6 3.6 0 0 0 .4-7.2 5.2 5.2 0 0 0-9.9 1.1 3.1 3.1 0 0 0 .1 6.1z"/><path d="M17.4 4.2l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-emblem" viewBox="0 0 24 24"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7z"/><path d="M12 5.6 17.8 12 12 18.4 6.2 12z" stroke="var(--n2)"/><path d="M12 9.2 14.6 12 12 14.8 9.4 12z"/><circle cx="12" cy="12" r="1" fill="var(--n2)" stroke="none"/></symbol>
+  <symbol id="n-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 5.6v7.2c0 4.2-3.4 6.8-8 8.4-4.6-1.6-8-4.2-8-8.4V5.6z"/><path d="M9 11.6 11.4 14l4-4.4" stroke="var(--n2)" stroke-width="1.9"/></symbol>
+</svg>
+
 <!-- ======================= INTRO ======================= -->
 <section id="intro" class="screen intro" aria-label="인트로">
   <div class="intro-inner">
+    <div class="emblem" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-emblem"/></svg></div>
     <p class="kicker">네온이 번지는 밤, 나만의 구역</p>
-    <h1 class="title">시티 라운지</h1>
-    <p class="title-en">CITY LOUNGE</p>
+    <h1 class="title">나이트 시티</h1>
+    <p class="title-en">NIGHT CITY</p>
 
     <div class="fortune">
       <p class="fortune-tag">오늘의 운세</p>
@@ -3154,7 +3333,7 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
     </div>
 
     <div class="wx wx-intro" id="wxIntro" data-state="pending" role="status" aria-live="polite">
-      <span class="wx-ic" aria-hidden="true">🌤️</span>
+      <span class="wx-ic" aria-hidden="true">🌤️</span><svg class="wxi" aria-hidden="true"><use href="#n-wx"/></svg>
       <span class="wx-city">대전</span>
       <span class="wx-t">--°</span>
       <span class="wx-desc">날씨 불러오는 중</span>
@@ -3164,13 +3343,13 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
 
     <button id="enterBtn" class="enter" type="button" aria-label="시작하기, 메인 대시보드로 이동">
       <span class="enter-label">시작하기</span>
-      <span class="enter-arrow" aria-hidden="true">→</span>
+      <span class="enter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-arrow"/></svg></span>
     </button>
 
     <div class="portal-wrap">
       <a class="portal" href="https://smartky.kyu.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="건양대 스마트포털 로그인, 새 탭에서 열기">
-        <span class="portal-t"><b>건양대 스마트포털</b><i>SMART KY · LOGIN</i></span>
-        <span class="portal-arrow" aria-hidden="true">↗</span>
+        <span class="portal-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-shield"/></svg></span><span class="portal-t"><b>건양대 스마트포털</b><i>SMART KY · LOGIN</i></span>
+        <span class="portal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-ne"/></svg></span>
       </a>
     </div>
 
@@ -3252,7 +3431,7 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"></div>
-      <div class="brand-text"><b>시티 라운지</b><span>CITY LOUNGE</span></div>
+      <div class="brand-text"><b>나이트 시티</b><span>NIGHT CITY</span></div>
     </div>
 
     <form class="search" id="searchForm" role="search" autocomplete="off">
@@ -3268,7 +3447,7 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
 
     <div class="top-right">
       <div class="bgm-host bgm-host-top" id="bgmHostTop"></div>
-      <div class="wx" id="wxTop" data-state="pending" aria-hidden="true"><span class="wx-ic">🌤️</span><span class="wx-t">--°</span><span class="wx-city">대전</span></div>
+      <div class="wx" id="wxTop" data-state="pending" aria-hidden="true"><span class="wx-ic">🌤️</span><svg class="wxi" aria-hidden="true"><use href="#n-wx"/></svg><span class="wx-t">--°</span><span class="wx-city">대전</span></div>
       <div class="topbar-clock">
         <span id="mainClock" class="tnum">--:--:--</span>
         <span id="mainDate">----.--.--</span>
@@ -3281,7 +3460,7 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
     <span class="who-name">오윤석 님, 환영합니다</span>
     <span class="dot-sep" aria-hidden="true">·</span>
     <span id="stripNext">다음 일정 확인 중…</span>
-    <a class="strip-smart" href="https://smartky.kyu.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="건양대 스마트포털 로그인, 새 탭에서 열기">건양대 스마트포털 <span aria-hidden="true">↗</span></a>
+    <a class="strip-smart" href="https://smartky.kyu.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="건양대 스마트포털 로그인, 새 탭에서 열기">건양대 스마트포털 <svg class="tgo-i" aria-hidden="true"><use href="#n-ne"/></svg></a>
     <span class="strip-right">저장 <b id="lastSave">—</b></span>
   </div>
 
@@ -3320,9 +3499,9 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
             <span class="p-toggle" aria-hidden="true"><span class="p-caret">▸</span><span class="p-toggle-txt">펼치기</span></span>
           </span>
           <span class="p-preview" aria-hidden="true">
-            <span class="pv">YouTube</span>
-            <span class="pv">Prime Video</span>
-            <span class="pv">Amazon</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-yt"/></svg>YouTube</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-play"/></svg>Prime Video</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-box"/></svg>Amazon</span>
             <span class="pv-hint">전용 화면 열기</span>
           </span>
         </button>
@@ -3330,18 +3509,18 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
       <div class="p-body" id="body-media" role="region" aria-labelledby="h-media" aria-hidden="true" inert>
         <div class="tiles">
           <a class="tile" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" style="--ac:var(--coral)">
-            <svg class="ti" aria-hidden="true"><use href="#i-yt"/></svg>
-            <span class="t-go" aria-hidden="true">↗</span>
+            <svg class="ti" aria-hidden="true"><use href="#n-yt"/></svg>
+            <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             <div class="t-body"><b>YouTube</b><span>영상 · 음악</span></div>
           </a>
           <a class="tile" href="https://www.primevideo.com" target="_blank" rel="noopener noreferrer" style="--ac:var(--lavender)">
-            <svg class="ti" aria-hidden="true"><use href="#i-play"/></svg>
-            <span class="t-go" aria-hidden="true">↗</span>
+            <svg class="ti" aria-hidden="true"><use href="#n-play"/></svg>
+            <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             <div class="t-body"><b>Prime Video</b><span>아마존 오리지널</span></div>
           </a>
           <a class="tile" href="https://www.amazon.com" target="_blank" rel="noopener noreferrer" style="--ac:var(--gold)">
-            <svg class="ti" aria-hidden="true"><use href="#i-box"/></svg>
-            <span class="t-go" aria-hidden="true">↗</span>
+            <svg class="ti" aria-hidden="true"><use href="#n-box"/></svg>
+            <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             <div class="t-body"><b>Amazon</b><span>쇼핑 · 배송 조회</span></div>
           </a>
         </div>
@@ -3361,13 +3540,13 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
           </span>
           <span class="p-preview" aria-hidden="true">
             <span class="pv-live" id="gmLive" hidden></span>
-            <span class="pv">데바데</span>
-            <span class="pv">헬다이버 2</span>
-            <span class="pv">림월드</span>
-            <span class="pv">마크</span>
-            <span class="pv">롤</span>
-            <span class="pv">발로란트</span>
-            <span class="pv">OP.GG</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-hook"/></svg>데바데</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-helmet"/></svg>헬다이버 2</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-tent"/></svg>림월드</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-cube"/></svg>마크</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-sword"/></svg>롤</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-aim"/></svg>발로란트</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-chart"/></svg>OP.GG</span>
             <span class="pv-hint">눌러서 펼치기</span>
           </span>
         </button>
@@ -3382,38 +3561,38 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
 
         <div class="tiles tiles-gaming">
           <a class="tile" href="https://deadbydaylight.com" target="_blank" rel="noopener noreferrer" style="--ac:var(--lavender)">
-            <svg class="ti" aria-hidden="true"><use href="#i-hook"/></svg>
-            <span class="t-go" aria-hidden="true">↗</span>
+            <svg class="ti" aria-hidden="true"><use href="#n-hook"/></svg>
+            <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             <div class="t-body"><b>Dead by Daylight</b><span>생존 · 비대칭 공포</span></div>
           </a>
           <a class="tile" href="https://store.steampowered.com/app/553850/HELLDIVERS_2/" target="_blank" rel="noopener noreferrer" style="--ac:var(--gold)">
-            <svg class="ti" aria-hidden="true"><use href="#i-helmet"/></svg>
-            <span class="t-go" aria-hidden="true">↗</span>
+            <svg class="ti" aria-hidden="true"><use href="#n-helmet"/></svg>
+            <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             <div class="t-body"><b>HELLDIVERS 2</b><span>협동 슈터 · Steam</span></div>
           </a>
           <a class="tile" href="https://rimworldgame.com" target="_blank" rel="noopener noreferrer" style="--ac:var(--peach)">
-            <svg class="ti" aria-hidden="true"><use href="#i-tent"/></svg>
-            <span class="t-go" aria-hidden="true">↗</span>
+            <svg class="ti" aria-hidden="true"><use href="#n-tent"/></svg>
+            <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             <div class="t-body"><b>RimWorld</b><span>콜로니 시뮬레이션</span></div>
           </a>
           <a class="tile" href="https://www.minecraft.net/ko-kr" target="_blank" rel="noopener noreferrer" style="--ac:var(--coral)">
-            <svg class="ti" aria-hidden="true"><use href="#i-cube"/></svg>
-            <span class="t-go" aria-hidden="true">↗</span>
+            <svg class="ti" aria-hidden="true"><use href="#n-cube"/></svg>
+            <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             <div class="t-body"><b>Minecraft</b><span>샌드박스 · 공식</span></div>
           </a>
           <a class="tile" href="https://www.leagueoflegends.com/ko-kr/" target="_blank" rel="noopener noreferrer" style="--ac:var(--coral-deep)">
-            <svg class="ti" aria-hidden="true"><use href="#i-sword"/></svg>
-            <span class="t-go" aria-hidden="true">↗</span>
+            <svg class="ti" aria-hidden="true"><use href="#n-sword"/></svg>
+            <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             <div class="t-body"><b>League of Legends</b><span>MOBA · 한국 공식</span></div>
           </a>
           <a class="tile" href="https://playvalorant.com/ko-kr/" target="_blank" rel="noopener noreferrer" style="--ac:var(--rose)">
-            <svg class="ti" aria-hidden="true"><use href="#i-aim"/></svg>
-            <span class="t-go" aria-hidden="true">↗</span>
+            <svg class="ti" aria-hidden="true"><use href="#n-aim"/></svg>
+            <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             <div class="t-body"><b>VALORANT</b><span>택티컬 FPS · 한국 공식</span></div>
           </a>
           <a class="tile wide" href="https://www.op.gg" target="_blank" rel="noopener noreferrer" style="--ac:var(--gold)">
-            <svg class="ti" aria-hidden="true"><use href="#i-chart"/></svg>
-            <span class="t-go" aria-hidden="true">↗</span>
+            <svg class="ti" aria-hidden="true"><use href="#n-chart"/></svg>
+            <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             <div class="t-body"><b>OP.GG</b><span>롤 · 발로란트 전적 검색</span></div>
           </a>
         </div>
@@ -3461,7 +3640,7 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
         <section class="dbd" id="dbdPanel" data-dbd="loading" aria-labelledby="dbdTitle" hidden>
           <div class="dbd-head">
             <div class="dbd-who">
-              <span class="dbd-mark" aria-hidden="true"><svg><use href="#i-hook"/></svg></span>
+              <span class="dbd-mark" aria-hidden="true"><svg><use href="#n-hook"/></svg></span>
               <div class="dbd-who-txt">
                 <p class="dbd-kicker">RECENT MATCHES · DEAD BY DAYLIGHT</p>
                 <h3 class="dbd-name" id="dbdTitle">RIOT</h3>
@@ -3510,12 +3689,12 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
             <span class="p-toggle" aria-hidden="true"><span class="p-caret">▸</span><span class="p-toggle-txt">펼치기</span></span>
           </span>
           <span class="p-preview" aria-hidden="true">
-            <span class="pv">스마트포털</span>
-            <span class="pv">LMS</span>
-            <span class="pv">Drive</span>
-            <span class="pv">Teams</span>
-            <span class="pv">주간 시간표 7교시</span>
-            <span class="pv">월간 달력</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-pad"/></svg>스마트포털</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-screen"/></svg>LMS</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-drive"/></svg>Drive</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-chat"/></svg>Teams</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-grid"/></svg>주간 시간표 7교시</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-cal"/></svg>월간 달력</span>
             <span class="pv-hint">눌러서 펼치기</span>
           </span>
         </button>
@@ -3565,29 +3744,29 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
         <div class="campus">
           <div class="linkcol">
             <a class="tile h" href="https://smartky.kyu.ac.kr/" target="_blank" rel="noopener noreferrer" style="--ac:var(--gold)" aria-label="건양대 스마트포털 로그인, 새 탭에서 열기">
-              <svg class="ti" aria-hidden="true"><use href="#i-pad"/></svg>
+              <svg class="ti" aria-hidden="true"><use href="#n-pad"/></svg>
               <div class="t-body"><b>건양대 스마트포털 (로그인)</b><span>smartky.kyu.ac.kr</span></div>
-              <span class="t-go" aria-hidden="true">↗</span>
+              <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             </a>
             <a class="tile h" href="https://www.konyang.ac.kr" target="_blank" rel="noopener noreferrer" style="--ac:var(--gold)">
-              <svg class="ti" aria-hidden="true"><use href="#i-school"/></svg>
+              <svg class="ti" aria-hidden="true"><use href="#n-school"/></svg>
               <div class="t-body"><b>건양대학교 홈페이지</b><span>konyang.ac.kr</span></div>
-              <span class="t-go" aria-hidden="true">↗</span>
+              <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             </a>
             <a class="tile h" href="https://lms.konyang.ac.kr" target="_blank" rel="noopener noreferrer" style="--ac:var(--coral)">
-              <svg class="ti" aria-hidden="true"><use href="#i-screen"/></svg>
+              <svg class="ti" aria-hidden="true"><use href="#n-screen"/></svg>
               <div class="t-body"><b>사이버캠퍼스 · LMS</b><span>강의 · 과제 · 공지</span></div>
-              <span class="t-go" aria-hidden="true">↗</span>
+              <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             </a>
             <a class="tile h" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" style="--ac:var(--lavender)">
-              <svg class="ti" aria-hidden="true"><use href="#i-drive"/></svg>
+              <svg class="ti" aria-hidden="true"><use href="#n-drive"/></svg>
               <div class="t-body"><b>Google Drive</b><span>과제 · 자료 보관</span></div>
-              <span class="t-go" aria-hidden="true">↗</span>
+              <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             </a>
             <a class="tile h" href="https://teams.microsoft.com" target="_blank" rel="noopener noreferrer" style="--ac:var(--peach)">
-              <svg class="ti" aria-hidden="true"><use href="#i-chat"/></svg>
+              <svg class="ti" aria-hidden="true"><use href="#n-chat"/></svg>
               <div class="t-body"><b>MS Teams</b><span>수업 · 과제 제출</span></div>
-              <span class="t-go" aria-hidden="true">↗</span>
+              <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
             </a>
             <p class="sample-note">셀을 클릭해 과목을 입력하면 이 브라우저에 자동 저장됩니다.</p>
           </div>
@@ -3621,7 +3800,7 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
           <span class="p-preview" aria-hidden="true">
             <span class="pv">D-DAY <b id="pvDdayCount">0</b></span>
             <span class="pv">TO-DO <b id="pvTodoCount">0 / 0</b></span>
-            <span class="pv">QUICK MEMO</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-note"/></svg>QUICK MEMO</span>
             <span class="pv-hint">눌러서 펼치기</span>
           </span>
         </button>
@@ -3668,8 +3847,8 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
             <span class="p-toggle" aria-hidden="true"><span class="p-caret">▸</span><span class="p-toggle-txt">펼치기</span></span>
           </span>
           <span class="p-preview" aria-hidden="true">
-            <span class="pv">ChatGPT</span>
-            <span class="pv">Claude</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-spark"/></svg>ChatGPT</span>
+            <span class="pv"><svg class="pvi" aria-hidden="true"><use href="#n-burst"/></svg>Claude</span>
             <span class="pv-hint">눌러서 펼치기</span>
           </span>
         </button>
@@ -3677,14 +3856,14 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
       <div class="p-body" id="body-ai" role="region" aria-labelledby="h-ai" aria-hidden="true" inert>
         <div class="tiles tiles-ai">
           <a class="tile ai" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" style="--ac:#7FD8BE">
-            <svg class="ti" aria-hidden="true"><use href="#i-spark"/></svg>
+            <svg class="ti" aria-hidden="true"><use href="#n-spark"/></svg>
             <div class="t-body"><b>ChatGPT</b><span>대화 · 글쓰기 · 요약</span></div>
-            <span class="t-go" aria-hidden="true">↗</span>
+            <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
           </a>
           <a class="tile ai" href="https://claude.ai" target="_blank" rel="noopener noreferrer" style="--ac:var(--peach)">
-            <svg class="ti" aria-hidden="true"><use href="#i-burst"/></svg>
+            <svg class="ti" aria-hidden="true"><use href="#n-burst"/></svg>
             <div class="t-body"><b>Claude</b><span>대화 · 문서 분석</span></div>
-            <span class="t-go" aria-hidden="true">↗</span>
+            <span class="t-go" aria-hidden="true"><svg class="tgo-i"><use href="#n-ne"/></svg></span>
           </a>
         </div>
       </div>
@@ -3703,12 +3882,12 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
     <section class="view v-01" id="v01" data-view="section-01" aria-labelledby="v01h">
       <div class="view-inner">
         <div class="view-bar">
-          <button class="v-back" type="button" data-hub>← 전체 허브로</button>
+          <button class="v-back" type="button" data-hub><svg class="vbi" aria-hidden="true"><use href="#n-arrow"/></svg>전체 허브로</button>
           <span class="v-now"><b>01</b>MEDIA</span>
           <nav class="v-tabs" aria-label="섹션 바로가기"><button class="v-tab" type="button" data-go="section-01" aria-label="MEDIA 섹션으로 이동"><i>01</i><span>MEDIA</span></button><button class="v-tab" type="button" data-go="section-02" aria-label="GAMING 섹션으로 이동"><i>02</i><span>GAMING</span></button><button class="v-tab" type="button" data-go="section-03" aria-label="CAMPUS & SCHEDULE 섹션으로 이동"><i>03</i><span>CAMPUS</span></button><button class="v-tab" type="button" data-go="section-04" aria-label="D-DAY & TASKS 섹션으로 이동"><i>04</i><span>D-DAY</span></button><button class="v-tab" type="button" data-go="section-05" aria-label="AI & TOOLS 섹션으로 이동"><i>05</i><span>AI</span></button></nav>
         </div>
         <header class="v-hero">
-          <p class="v-kicker">1 / 5 · CITY LOUNGE</p>
+          <p class="v-kicker">1 / 5 · NIGHT CITY</p>
           <h1 class="v-h1" id="v01h"><span class="num">01</span>MEDIA</h1>
           <p class="v-sub">네온 전광판 거리<span class="dot">·</span>심야 사인 타워</p>
         </header>
@@ -3719,12 +3898,12 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
     <section class="view v-02" id="v02" data-view="section-02" aria-labelledby="v02h">
       <div class="view-inner">
         <div class="view-bar">
-          <button class="v-back" type="button" data-hub>← 전체 허브로</button>
+          <button class="v-back" type="button" data-hub><svg class="vbi" aria-hidden="true"><use href="#n-arrow"/></svg>전체 허브로</button>
           <span class="v-now"><b>02</b>GAMING</span>
           <nav class="v-tabs" aria-label="섹션 바로가기"><button class="v-tab" type="button" data-go="section-01" aria-label="MEDIA 섹션으로 이동"><i>01</i><span>MEDIA</span></button><button class="v-tab" type="button" data-go="section-02" aria-label="GAMING 섹션으로 이동"><i>02</i><span>GAMING</span></button><button class="v-tab" type="button" data-go="section-03" aria-label="CAMPUS & SCHEDULE 섹션으로 이동"><i>03</i><span>CAMPUS</span></button><button class="v-tab" type="button" data-go="section-04" aria-label="D-DAY & TASKS 섹션으로 이동"><i>04</i><span>D-DAY</span></button><button class="v-tab" type="button" data-go="section-05" aria-label="AI & TOOLS 섹션으로 이동"><i>05</i><span>AI</span></button></nav>
         </div>
         <header class="v-hero">
-          <p class="v-kicker">2 / 5 · CITY LOUNGE</p>
+          <p class="v-kicker">2 / 5 · NIGHT CITY</p>
           <h1 class="v-h1" id="v02h"><span class="num">02</span>GAMING</h1>
           <p class="v-sub">네온 와이어 도시<span class="dot">·</span>미래 고가 도로</p>
         </header>
@@ -3735,12 +3914,12 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
     <section class="view v-03" id="v03" data-view="section-03" aria-labelledby="v03h">
       <div class="view-inner">
         <div class="view-bar">
-          <button class="v-back" type="button" data-hub>← 전체 허브로</button>
+          <button class="v-back" type="button" data-hub><svg class="vbi" aria-hidden="true"><use href="#n-arrow"/></svg>전체 허브로</button>
           <span class="v-now"><b>03</b>CAMPUS &amp; SCHEDULE</span>
           <nav class="v-tabs" aria-label="섹션 바로가기"><button class="v-tab" type="button" data-go="section-01" aria-label="MEDIA 섹션으로 이동"><i>01</i><span>MEDIA</span></button><button class="v-tab" type="button" data-go="section-02" aria-label="GAMING 섹션으로 이동"><i>02</i><span>GAMING</span></button><button class="v-tab" type="button" data-go="section-03" aria-label="CAMPUS & SCHEDULE 섹션으로 이동"><i>03</i><span>CAMPUS</span></button><button class="v-tab" type="button" data-go="section-04" aria-label="D-DAY & TASKS 섹션으로 이동"><i>04</i><span>D-DAY</span></button><button class="v-tab" type="button" data-go="section-05" aria-label="AI & TOOLS 섹션으로 이동"><i>05</i><span>AI</span></button></nav>
         </div>
         <header class="v-hero">
-          <p class="v-kicker">3 / 5 · CITY LOUNGE</p>
+          <p class="v-kicker">3 / 5 · NIGHT CITY</p>
           <h1 class="v-h1" id="v03h"><span class="num">03</span>CAMPUS &amp; SCHEDULE</h1>
           <p class="v-sub">도심 스카이라인<span class="dot">·</span>고층 빌딩 숲의 밤</p>
         </header>
@@ -3751,12 +3930,12 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
     <section class="view v-04" id="v04" data-view="section-04" aria-labelledby="v04h">
       <div class="view-inner">
         <div class="view-bar">
-          <button class="v-back" type="button" data-hub>← 전체 허브로</button>
+          <button class="v-back" type="button" data-hub><svg class="vbi" aria-hidden="true"><use href="#n-arrow"/></svg>전체 허브로</button>
           <span class="v-now"><b>04</b>D-DAY &amp; TASKS</span>
           <nav class="v-tabs" aria-label="섹션 바로가기"><button class="v-tab" type="button" data-go="section-01" aria-label="MEDIA 섹션으로 이동"><i>01</i><span>MEDIA</span></button><button class="v-tab" type="button" data-go="section-02" aria-label="GAMING 섹션으로 이동"><i>02</i><span>GAMING</span></button><button class="v-tab" type="button" data-go="section-03" aria-label="CAMPUS & SCHEDULE 섹션으로 이동"><i>03</i><span>CAMPUS</span></button><button class="v-tab" type="button" data-go="section-04" aria-label="D-DAY & TASKS 섹션으로 이동"><i>04</i><span>D-DAY</span></button><button class="v-tab" type="button" data-go="section-05" aria-label="AI & TOOLS 섹션으로 이동"><i>05</i><span>AI</span></button></nav>
         </div>
         <header class="v-hero">
-          <p class="v-kicker">4 / 5 · CITY LOUNGE</p>
+          <p class="v-kicker">4 / 5 · NIGHT CITY</p>
           <h1 class="v-h1" id="v04h"><span class="num">04</span>D-DAY &amp; TASKS</h1>
           <p class="v-sub">항만 야경<span class="dot">·</span>네온 스카이라인 전망</p>
         </header>
@@ -3767,12 +3946,12 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
     <section class="view v-05" id="v05" data-view="section-05" aria-labelledby="v05h">
       <div class="view-inner">
         <div class="view-bar">
-          <button class="v-back" type="button" data-hub>← 전체 허브로</button>
+          <button class="v-back" type="button" data-hub><svg class="vbi" aria-hidden="true"><use href="#n-arrow"/></svg>전체 허브로</button>
           <span class="v-now"><b>05</b>AI &amp; TOOLS</span>
           <nav class="v-tabs" aria-label="섹션 바로가기"><button class="v-tab" type="button" data-go="section-01" aria-label="MEDIA 섹션으로 이동"><i>01</i><span>MEDIA</span></button><button class="v-tab" type="button" data-go="section-02" aria-label="GAMING 섹션으로 이동"><i>02</i><span>GAMING</span></button><button class="v-tab" type="button" data-go="section-03" aria-label="CAMPUS & SCHEDULE 섹션으로 이동"><i>03</i><span>CAMPUS</span></button><button class="v-tab" type="button" data-go="section-04" aria-label="D-DAY & TASKS 섹션으로 이동"><i>04</i><span>D-DAY</span></button><button class="v-tab" type="button" data-go="section-05" aria-label="AI & TOOLS 섹션으로 이동"><i>05</i><span>AI</span></button></nav>
         </div>
         <header class="v-hero">
-          <p class="v-kicker">5 / 5 · CITY LOUNGE</p>
+          <p class="v-kicker">5 / 5 · NIGHT CITY</p>
           <h1 class="v-h1" id="v05h"><span class="num">05</span>AI &amp; TOOLS</h1>
           <p class="v-sub">네온 고속도로<span class="dot">·</span>심야 드라이브</p>
         </header>
@@ -3781,7 +3960,7 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
     </section>
 
   <footer class="foot">
-    <span>시티 라운지 · CITY LOUNGE</span>
+    <span>나이트 시티 · NIGHT CITY</span>
     <span>모든 기록은 이 브라우저(localStorage)에만 저장됩니다</span>
     <span style="margin-left:auto"><span class="kbd">CLICK</span>소제목 화면 열기 <span class="kbd" style="margin-left:10px">/</span>검색 <span class="kbd" style="margin-left:10px">ESC</span>첫 화면</span>
   </footer>
@@ -4880,7 +5059,7 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
     });
   })();
 
-  /* ---------------- BGM (Rosa Walton - I Really Want to Stay At Your House · Cyberpunk Edit) ---------------- */
+  /* ---------------- BGM (Samuel Kim - I Really Want To Stay At Your House · slowed + reverb) ---------------- */
   (function(){
     var audio   = $('#bgm');
     var bar     = $('#bgmBar');
