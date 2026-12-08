@@ -427,10 +427,10 @@ body[data-screen="main"] .scene-in{opacity:1;visibility:visible}
 .portal{
   position:relative;display:inline-flex;align-items:center;gap:11px;
   padding:10px 20px 10px 17px;border-radius:999px;
-  border:1px solid rgba(255,209,153,.30);
-  background:linear-gradient(135deg,rgba(255,209,153,.13),rgba(239,138,98,.09) 55%,rgba(180,155,230,.07));
+  border:1px solid rgba(255,209,153,.42);
+  background:linear-gradient(135deg,rgba(32,19,36,.66),rgba(22,13,28,.58) 60%,rgba(40,24,44,.56));
   color:#FFF1E0;text-decoration:none;
-  box-shadow:0 14px 34px -24px rgba(224,106,68,.85),inset 0 1px 0 rgba(255,255,255,.12);
+  box-shadow:0 16px 36px -24px rgba(10,6,16,.95),inset 0 1px 0 rgba(255,255,255,.14);
   transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease,color .25s ease;
 }
 .portal::before{
@@ -438,16 +438,16 @@ body[data-screen="main"] .scene-in{opacity:1;visibility:visible}
   background:var(--gold);box-shadow:0 0 10px 2px rgba(255,209,153,.65);
 }
 .portal-t{display:flex;flex-direction:column;gap:2px;text-align:left;line-height:1.15}
-.portal-t b{font-size:12.5px;font-weight:600;letter-spacing:.13em;color:#FFF5E9}
+.portal-t b{font-size:12.5px;font-weight:600;letter-spacing:.13em;color:#FFF7EC;text-shadow:0 1px 8px rgba(10,6,16,.6)}
 .portal-t i{
   font-family:var(--font-latin);font-style:normal;
-  font-size:8px;letter-spacing:.30em;text-indent:.30em;color:rgba(255,209,153,.72);
+  font-size:8px;letter-spacing:.30em;text-indent:.30em;color:rgba(255,209,153,.82);
 }
 .portal-arrow{font-size:11px;color:rgba(255,209,153,.80);transition:transform .25s ease,color .25s ease}
 .portal:hover{
-  transform:translateY(-2px);border-color:rgba(255,209,153,.58);color:#FFF8F0;
-  background:linear-gradient(135deg,rgba(255,209,153,.22),rgba(239,138,98,.15) 55%,rgba(180,155,230,.12));
-  box-shadow:0 22px 44px -24px rgba(224,106,68,.95),inset 0 1px 0 rgba(255,255,255,.20);
+  transform:translateY(-2px);border-color:rgba(255,209,153,.72);color:#FFF8F0;
+  background:linear-gradient(135deg,rgba(64,38,52,.78),rgba(38,22,42,.70) 60%,rgba(66,40,60,.68));
+  box-shadow:0 22px 44px -24px rgba(10,6,16,1),inset 0 1px 0 rgba(255,255,255,.22);
 }
 .portal:hover .portal-arrow{transform:translate(2px,-2px);color:var(--gold)}
 .portal:focus-visible{outline:1px solid rgba(255,209,153,.7);outline-offset:3px}
