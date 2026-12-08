@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#131124">
+<meta name="theme-color" content="#060712">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23131124'/%3E%3Cstop offset='.62' stop-color='%238B3C3B'/%3E%3Cstop offset='1' stop-color='%23E88C50'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' fill='url(%23s)'/%3E%3Ccircle cx='33' cy='37' r='11' fill='%23FFE3B4'/%3E%3Cpath d='M4 64V50h10v-6h9v6h6V36h11v14h5v-9h7v9h5V42h7v22z' fill='%23120C1C'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300F5FF'/%3E%3Cstop offset='.55' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%23FF2A85'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230A1230'/%3E%3Cstop offset='1' stop-color='%23060712'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' fill='url(%23b)'/%3E%3Cpath d='M32 6 54 18v28L32 58 10 46V18z' fill='none' stroke='url(%23c)' stroke-width='4'/%3E%3Cpath d='M22 40V25h10' fill='none' stroke='%2300F5FF' stroke-width='4'/%3E%3Cpath d='M38 24v16h9' fill='none' stroke='%23FF2A85' stroke-width='4'/%3E%3Cpath d='M18 48h28' stroke='%238B5CF6' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2455,16 +2455,469 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
 .vbg-05 .v-horizon{opacity:.62}
 
 
+
+
+
+/* ============================================================
+   🌃 CYBERPUNK THEME (기본값) — 딥 네이비 + 네온 시안/마젠타/퍼플
+   화면 뒤로 네온 야경 루프 영상이 흐르고, 그 위에 HUD 톤 UI를 얹는다.
+   ============================================================ */
+html[data-time="cyber"]{
+  --ink:#E8FBFF;
+  --ink-2:#BFE4F3;
+  --dim:#87A6C4;
+  --dim-2:#5F7FA0;
+
+  --coral:#00F5FF;        /* 01 MEDIA — 네온 시안 */
+  --coral-deep:#0090AD;
+  --peach:#5FE9FF;
+  --gold:#FFE94A;         /* 03 CAMPUS — 네온 옐로 */
+  --lavender:#8B5CF6;     /* 02 GAMING · 05 AI — 일렉트릭 퍼플 */
+  --rose:#FF2A85;         /* 04 D-DAY — 핫 마젠타 */
+
+  --line:rgba(0,245,255,.20);
+  --line-soft:rgba(0,245,255,.11);
+
+  --ground:#060712;
+  --theme-fade:rgba(3,5,12,.62);
+
+  /* 화려한 옛 하늘 아트가 잠깐이라도 비치지 않도록 어두운 값으로 눌러둔다 */
+  --sky-1:#04060F;--sky-2:#05081A;--sky-3:#070B22;--sky-4:#0A1030;--sky-5:#0D1440;
+  --sky-6:#101A4C;--sky-7:#142055;--sky-8:#1A2660;--sky-9:#22306B;
+  --in-1:#03050C;--in-2:#05081A;--in-3:#080D26;--in-4:#0B1334;--in-5:#0F1941;--in-6:#14204E;--in-7:#1B2A5C;
+  --star-o:.85;--neon-o:1;--vig:1;
+  --wa:#00F5FF;--wb:#FF2A85;--va:#00F5FF;--vb:#FF2A85;
+  --win:#9FF8FF;--win-2:#FFB8D6;--rim:#BFF8FF;
+  --v-far:#0A1230;--v-mid:#070D22;--v-near:#04070F;--v-ground:#03050B;
+  --cy-1:#00F5FF;--cy-2:#FF2A85;--cy-3:#8B5CF6;--cy-bg:#060712;--cy-ink:#E8FBFF;
+}
+
+/* ---------- 네온 야경 백드롭 (A/B 크로스페이드) ---------- */
+.cyber-stage{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:#050710;
+  opacity:1;transition:opacity .6s ease;
+}
+.cyber-v{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 55%;
+  opacity:0;transition:opacity 1.6s ease;
+  filter:saturate(1.16) contrast(1.06) brightness(.76);
+  will-change:opacity;
+}
+.cyber-v.is-on{opacity:1}
+.cyber-veil{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(3,5,14,.94) 0%,rgba(4,7,18,.72) 34%,rgba(3,5,12,.80) 66%,rgba(3,5,12,.95) 100%),
+    radial-gradient(1100px 760px at 50% 42%, rgba(2,4,12,.62), rgba(2,4,12,.18) 58%, transparent 78%),
+    radial-gradient(940px 640px at 16% -8%, rgba(0,245,255,.16), transparent 62%),
+    radial-gradient(820px 560px at 88% 6%, rgba(255,42,133,.15), transparent 66%),
+    radial-gradient(1200px 700px at 50% 108%, rgba(139,92,246,.18), transparent 68%);
+}
+.cyber-grid{
+  position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0,245,255,.10) 0 1px, transparent 1px 92px),
+    repeating-linear-gradient(0deg, rgba(0,245,255,.075) 0 1px, transparent 1px 92px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.35) 66%,#000 100%);
+  mask-image:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.35) 66%,#000 100%);
+}
+.cyber-scan{
+  position:absolute;inset:0;pointer-events:none;opacity:.30;
+  background:repeating-linear-gradient(180deg, rgba(190,240,255,.055) 0 1px, transparent 1px 3px);
+}
+/* 사이버 테마에서만 백드롭·관련 효과가 보인다 */
+html:not([data-time="cyber"]) .cyber-stage{display:none}
+html[data-time="cyber"] .stage{display:none}
+html[data-time="cyber"] .view-bgs{display:none}
+html[data-time="cyber"] body{background:#060712}
+html.lite .cyber-v{display:none}
+/* 경량 모드: 영상 대신 정적 포스터를 배경으로 */
+html.lite .cyber-stage{
+  background:#060712 url("bg-03-campus.jpg") center/cover no-repeat;
+}
+html.lite .cyber-grid,html.lite .cyber-scan{display:none}
+html.lite .cyber-veil{background:linear-gradient(180deg,rgba(3,5,14,.94) 0%,rgba(4,7,18,.86) 40%,rgba(3,5,12,.96) 100%)}
+
+/* ---------- 기본 타이포·컨트롤 ---------- */
+html[data-time="cyber"] .kicker{color:rgba(0,245,255,.72);letter-spacing:.36em}
+html[data-time="cyber"] .title{
+  color:#F2FEFF;
+  text-shadow:0 0 18px rgba(0,245,255,.55),0 0 46px rgba(255,42,133,.28),0 2px 26px rgba(0,0,0,.6);
+}
+html[data-time="cyber"] .title-en{color:rgba(255,42,133,.82);text-shadow:0 0 16px rgba(255,42,133,.45)}
+html[data-time="cyber"] .clock{
+  color:#F4FEFF;
+  text-shadow:0 0 22px rgba(0,245,255,.55),0 0 70px rgba(139,92,246,.34),0 0 120px rgba(255,42,133,.18);
+}
+html[data-time="cyber"] .clock-meta{color:rgba(190,226,244,.66)}
+
+html[data-time="cyber"] .enter{
+  border:1px solid rgba(0,245,255,.55);
+  border-radius:2px;
+  background:linear-gradient(135deg,rgba(0,245,255,.16),rgba(255,42,133,.14) 55%,rgba(139,92,246,.16));
+  color:#EAFFFF;
+  letter-spacing:.14em;
+  box-shadow:0 0 0 1px rgba(0,245,255,.10) inset,0 0 26px -6px rgba(0,245,255,.55),0 18px 40px -22px rgba(0,245,255,.65);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+html[data-time="cyber"] .enter:hover{
+  background:linear-gradient(135deg,rgba(0,245,255,.28),rgba(255,42,133,.24) 55%,rgba(139,92,246,.28));
+  box-shadow:0 0 0 1px rgba(0,245,255,.22) inset,0 0 34px -4px rgba(0,245,255,.7),0 20px 44px -22px rgba(255,42,133,.6);
+}
+html[data-time="cyber"] .enter-arrow{color:#00F5FF}
+
+html[data-time="cyber"] .portal{
+  border:1px solid rgba(255,42,133,.42);
+  border-radius:2px;
+  background:linear-gradient(135deg,rgba(8,12,30,.72),rgba(6,9,22,.60) 60%,rgba(16,10,34,.62));
+  color:#F0FDFF;
+  box-shadow:0 0 20px -8px rgba(255,42,133,.55),inset 0 1px 0 rgba(255,255,255,.06);
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+}
+html[data-time="cyber"] .portal:hover{border-color:rgba(255,42,133,.78);box-shadow:0 0 28px -6px rgba(255,42,133,.7)}
+html[data-time="cyber"] .portal::before{background:#FF2A85;box-shadow:0 0 10px 2px rgba(255,42,133,.75)}
+html[data-time="cyber"] .portal i{color:rgba(255,42,133,.8)}
+html[data-time="cyber"] .portal-arrow{color:#FF2A85}
+html[data-time="cyber"] .local-note{color:rgba(170,206,228,.6)}
+
+html[data-time="cyber"] .fortune{
+  border:1px solid rgba(0,245,255,.16);
+  background:linear-gradient(158deg,rgba(8,14,34,.72),rgba(5,8,20,.66));
+  box-shadow:0 0 26px -14px rgba(0,245,255,.6),inset 0 1px 0 rgba(255,255,255,.05);
+}
+html[data-time="cyber"] .fortune-tag{color:rgba(0,245,255,.8)}
+html[data-time="cyber"] .fortune-tag::before{background:linear-gradient(90deg,transparent,rgba(0,245,255,.6))}
+html[data-time="cyber"] .fortune-tag::after{background:linear-gradient(90deg,rgba(0,245,255,.6),transparent)}
+html[data-time="cyber"] .fortune-text{color:#E6FCFF;text-shadow:0 0 18px rgba(0,245,255,.22)}
+html[data-time="cyber"] .who{color:#C9E8F5}
+html[data-time="cyber"] .who b{color:#F2FEFF;text-shadow:0 0 14px rgba(0,245,255,.4)}
+html[data-time="cyber"] .who .bar{color:rgba(0,245,255,.45)}
+
+/* ---------- 상단 바 ---------- */
+html[data-time="cyber"] .topbar{
+  background:linear-gradient(180deg,rgba(5,8,20,.92),rgba(5,8,20,.62));
+  border-bottom:1px solid rgba(0,245,255,.20);
+  box-shadow:0 1px 0 rgba(0,245,255,.10),0 22px 40px -36px #000;
+}
+html[data-time="cyber"] .brand-mark{
+  border-radius:2px;
+  background:conic-gradient(from 200deg at 50% 50%, #00F5FF 0deg, #8B5CF6 110deg, #FF2A85 220deg, #00F5FF 360deg);
+  box-shadow:0 0 18px -2px rgba(0,245,255,.75),0 0 30px -8px rgba(255,42,133,.6),inset 0 0 0 1px rgba(255,255,255,.28);
+  clip-path:polygon(50% 0,100% 26%,100% 74%,50% 100%,0 74%,0 26%);
+}
+html[data-time="cyber"] .brand-text b{color:#F2FEFF;letter-spacing:.16em;text-shadow:0 0 16px rgba(0,245,255,.35)}
+html[data-time="cyber"] .brand-text span{color:rgba(255,42,133,.62)}
+
+html[data-time="cyber"] .search{
+  border-color:rgba(0,245,255,.22);
+  border-radius:2px;
+  background:rgba(0,245,255,.045);
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+}
+html[data-time="cyber"] .search:focus-within{border-color:rgba(0,245,255,.6);box-shadow:0 0 24px -8px rgba(0,245,255,.7)}
+html[data-time="cyber"] .engine label{color:rgba(170,206,228,.6);border-radius:2px}
+html[data-time="cyber"] .engine label:hover{color:#F0FDFF;background:rgba(0,245,255,.10)}
+html[data-time="cyber"] .engine input:checked + label{
+  color:#03121A;background:linear-gradient(135deg,#00F5FF,#4B8CFF);
+  box-shadow:0 4px 16px -6px rgba(0,245,255,.9);
+}
+html[data-time="cyber"] .go{background:rgba(0,245,255,.16);color:#DFFEFF;border-radius:2px}
+html[data-time="cyber"] .go:hover{background:linear-gradient(135deg,#00F5FF,#FF2A85);color:#05070F}
+html[data-time="cyber"] .topbar-clock #mainClock{color:#EAFEFF;text-shadow:0 0 14px rgba(0,245,255,.35)}
+html[data-time="cyber"] .back{
+  border-color:rgba(0,245,255,.26);border-radius:2px;color:rgba(200,236,250,.78);
+  background:rgba(0,245,255,.06);
+}
+html[data-time="cyber"] .back:hover{color:#F0FDFF;border-color:rgba(0,245,255,.6);background:rgba(0,245,255,.14)}
+
+/* ---------- 스트립 ---------- */
+html[data-time="cyber"] .strip{
+  border-bottom:1px solid rgba(0,245,255,.10);
+  background:linear-gradient(180deg,rgba(6,10,24,.72),rgba(5,8,18,.42));
+  color:rgba(190,226,244,.72);
+}
+html[data-time="cyber"] .strip .who-name{color:#E9FCFF}
+html[data-time="cyber"] .strip .dot-sep{color:rgba(255,42,133,.5)}
+html[data-time="cyber"] .strip #stripNext{color:rgba(190,226,244,.66)}
+html[data-time="cyber"] .strip #stripNext b{color:#00F5FF}
+html[data-time="cyber"] .strip-right{color:rgba(170,206,228,.5)}
+html[data-time="cyber"] .strip-right b{color:rgba(0,245,255,.85)}
+html[data-time="cyber"] .strip-smart{
+  border-color:rgba(255,42,133,.34);border-radius:2px;
+  background:rgba(255,42,133,.10);color:#FFD7E8;
+}
+html[data-time="cyber"] .strip-smart:hover{color:#fff;border-color:rgba(255,42,133,.7);background:rgba(255,42,133,.2)}
+
+/* ---------- 카드/패널 ---------- */
+html[data-time="cyber"] .panel{
+  border-radius:3px;
+  border:1px solid color-mix(in srgb,var(--sec,var(--cy-1)) 34%,rgba(0,245,255,.12));
+  background:
+    radial-gradient(120% 150% at 3% 0%, color-mix(in srgb,var(--sec,var(--cy-1)) 15%,transparent), transparent 52%),
+    linear-gradient(158deg,rgba(9,14,34,.94),rgba(6,9,22,.965) 56%,rgba(4,6,15,.975));
+  box-shadow:
+    inset 0 0 0 1px rgba(0,245,255,.05),
+    inset 0 1px 0 color-mix(in srgb,var(--sec,var(--cy-1)) 26%,transparent),
+    0 22px 40px -34px #000;
+}
+html[data-time="cyber"] .panel::before,
+html[data-time="cyber"] .panel::after{
+  content:"";position:absolute;width:16px;height:16px;pointer-events:none;opacity:.9;
+}
+html[data-time="cyber"] .panel::before{
+  top:-1px;left:-1px;border-top:2px solid color-mix(in srgb,var(--sec,var(--cy-1)) 85%,#fff);
+  border-left:2px solid color-mix(in srgb,var(--sec,var(--cy-1)) 85%,#fff);
+}
+html[data-time="cyber"] .panel::after{
+  right:-1px;bottom:-1px;border-right:2px solid color-mix(in srgb,var(--sec,var(--cy-2)) 80%,#fff);
+  border-bottom:2px solid color-mix(in srgb,var(--sec,var(--cy-2)) 80%,#fff);
+}
+html[data-time="cyber"] .panel:hover{
+  border-color:color-mix(in srgb,var(--sec,var(--cy-1)) 60%,transparent);
+  box-shadow:
+    inset 0 0 0 1px rgba(0,245,255,.08),
+    inset 0 1px 0 color-mix(in srgb,var(--sec,var(--cy-1)) 44%,transparent),
+    0 0 30px -16px color-mix(in srgb,var(--sec,var(--cy-1)) 90%,transparent);
+}
+html[data-time="cyber"] .panel.is-collapsed{border-color:color-mix(in srgb,var(--sec,var(--cy-1)) 26%,transparent)}
+
+html[data-time="cyber"] .p-title{color:#F2FEFF;letter-spacing:.22em}
+html[data-time="cyber"] .p-title .num{color:color-mix(in srgb,var(--sec,var(--cy-1)) 92%,#fff)}
+html[data-time="cyber"] .p-sub{color:rgba(170,206,228,.62)}
+html[data-time="cyber"] .p-line{background:linear-gradient(90deg,color-mix(in srgb,var(--sec,var(--cy-1)) 60%,transparent),transparent)}
+html[data-time="cyber"] .p-tag{color:rgba(180,216,236,.55);border-color:rgba(0,245,255,.12);background:rgba(0,245,255,.05);border-radius:2px}
+html[data-time="cyber"] .p-toggle{
+  border-radius:2px;
+  color:color-mix(in srgb,var(--sec,var(--cy-1)) 88%,#fff);
+  border-color:color-mix(in srgb,var(--sec,var(--cy-1)) 38%,transparent);
+  background:color-mix(in srgb,var(--sec,var(--cy-1)) 12%,transparent);
+}
+html[data-time="cyber"] .pv{color:rgba(200,232,246,.8);border-color:rgba(0,245,255,.12);background:rgba(0,245,255,.05);border-radius:2px}
+html[data-time="cyber"] .pv b{color:#F0FDFF}
+html[data-time="cyber"] .pv-hint{color:rgba(170,206,228,.5)}
+html[data-time="cyber"] .p-caret{color:inherit}
+
+html[data-time="cyber"] .tile{
+  border-radius:2px;
+  border-color:rgba(0,245,255,.13);
+  background:linear-gradient(158deg,rgba(10,17,38,.82),rgba(6,9,22,.86));
+}
+html[data-time="cyber"] .tile::before{
+  content:"";position:absolute;top:0;left:0;width:22px;height:2px;
+  background:var(--ac,var(--cy-1));opacity:.85;
+  box-shadow:0 0 10px 0 var(--ac,var(--cy-1));
+}
+html[data-time="cyber"] .tile:hover{
+  border-color:color-mix(in srgb,var(--ac,var(--cy-1)) 60%,transparent);
+  background:linear-gradient(158deg,color-mix(in srgb,var(--ac,var(--cy-1)) 12%,rgba(10,18,40,.66)),rgba(6,10,24,.78));
+  box-shadow:0 0 26px -14px color-mix(in srgb,var(--ac,var(--cy-1)) 90%,transparent);
+}
+html[data-time="cyber"] .t-body b{color:#F2FEFF}
+html[data-time="cyber"] .t-body span{color:rgba(170,206,228,.6)}
+html[data-time="cyber"] .t-go{color:var(--ac,var(--cy-1))}
+
+/* ---------- 월간 캘린더 ---------- */
+html[data-time="cyber"] .mcal{
+  border-radius:3px;border:1px solid rgba(0,245,255,.18);
+  background:linear-gradient(158deg,rgba(9,14,34,.94),rgba(6,9,22,.965));
+  box-shadow:inset 0 1px 0 rgba(0,245,255,.14),0 22px 40px -34px #000;
+}
+html[data-time="cyber"] .mcal-title{color:#F2FEFF;letter-spacing:.2em}
+html[data-time="cyber"] .mcal-title b{color:#FFE94A;text-shadow:0 0 14px rgba(255,233,74,.5)}
+html[data-time="cyber"] .mcal-sub{color:rgba(170,206,228,.6)}
+html[data-time="cyber"] .mcal-more{border-radius:2px;border-color:rgba(0,245,255,.3);background:rgba(0,245,255,.08);color:#DFFEFF}
+html[data-time="cyber"] .mcal-more:hover{background:rgba(0,245,255,.18);border-color:rgba(0,245,255,.65);color:#fff}
+html[data-time="cyber"] .mcal-month{color:rgba(170,206,228,.55)}
+html[data-time="cyber"] .mcal-dow span{color:rgba(170,206,228,.5)}
+html[data-time="cyber"] .mcal-grid button{color:rgba(214,238,250,.8);border-radius:2px}
+html[data-time="cyber"] .mcal-grid button:hover{background:rgba(0,245,255,.12);color:#F2FEFF}
+html[data-time="cyber"] .mcal-grid button.is-today{background:rgba(255,42,133,.20);color:#FFF0F6;box-shadow:inset 0 0 0 1px rgba(255,42,133,.55),0 0 14px -6px rgba(255,42,133,.9)}
+html[data-time="cyber"] .mcal-grid button.has-ev::after{background:#FFE94A;box-shadow:0 0 8px rgba(255,233,74,.8)}
+html[data-time="cyber"] .mcal-grid button.is-today.has-ev::after{background:#0A0410;box-shadow:none}
+html[data-time="cyber"] .mcal-up li{border-radius:2px;border-color:rgba(0,245,255,.12);background:rgba(0,245,255,.05);color:rgba(214,238,250,.86)}
+html[data-time="cyber"] .mcal-up em{color:rgba(170,206,228,.5)}
+html[data-time="cyber"] .mcal-empty{color:rgba(170,206,228,.5)}
+
+/* ---------- 게임 전적 · D-DAY · 할 일 ---------- */
+html[data-time="cyber"] .gm-tab{border-radius:2px;border-color:rgba(0,245,255,.14);background:rgba(0,245,255,.05);color:rgba(200,232,246,.7)}
+html[data-time="cyber"] .gm-tab b{color:rgba(190,226,244,.55)}
+html[data-time="cyber"] .gm-tab:hover{color:#F0FDFF;border-color:rgba(0,245,255,.45);background:rgba(0,245,255,.12)}
+html[data-time="cyber"] .gm-tab.is-on{
+  color:#04101A;border-color:transparent;
+  background:linear-gradient(135deg,#00F5FF,#63E8FF);
+  box-shadow:0 12px 26px -18px rgba(0,245,255,.95);
+}
+html[data-time="cyber"] .gm-tab.is-on b{color:rgba(4,16,26,.62)}
+html[data-time="cyber"] .gm-tab[data-gm="dbd"].is-on{background:linear-gradient(135deg,#FF2A85,#FF7AB8);box-shadow:0 12px 26px -18px rgba(255,42,133,.95)}
+html[data-time="cyber"] .gm-hint{color:rgba(170,206,228,.5)}
+html[data-time="cyber"] .dday{border-radius:2px;border-color:rgba(0,245,255,.14);background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 16%,transparent),rgba(0,245,255,.03) 72%)}
+html[data-time="cyber"] .dd-title{color:#F2FEFF}
+html[data-time="cyber"] .dd-date{color:rgba(170,206,228,.55)}
+html[data-time="cyber"] .dd-date em{color:rgba(170,206,228,.65)}
+html[data-time="cyber"] .todo-item{border-bottom-color:rgba(0,245,255,.09)}
+html[data-time="cyber"] .todo-item .txt{color:#E4F6FE}
+html[data-time="cyber"] .todo-item .x{color:rgba(190,226,244,.42)}
+html[data-time="cyber"] .todo-item .x:hover{color:#05070F;background:#FF2A85}
+html[data-time="cyber"] .todo-item.done .txt{color:rgba(170,206,228,.4);text-decoration-color:rgba(0,245,255,.35)}
+html[data-time="cyber"] .dd-del{color:rgba(190,226,244,.42)}
+html[data-time="cyber"] .dd-del:hover{color:#fff;background:rgba(255,42,133,.6)}
+
+/* ---------- 소제목 전용 화면 ---------- */
+html[data-time="cyber"] .view-bar{
+  background:linear-gradient(180deg,rgba(6,10,24,.90),rgba(5,8,18,.66));
+  border-bottom:1px solid rgba(0,245,255,.16);
+}
+html[data-time="cyber"] .view-body{
+  border:1px solid rgba(0,245,255,.18);
+  border-radius:3px;
+  background:linear-gradient(158deg,rgba(9,14,34,.95),rgba(5,8,20,.965));
+  box-shadow:inset 0 1px 0 rgba(0,245,255,.16),0 26px 50px -40px #000;
+}
+html[data-time="cyber"] .v-h1{color:#F2FEFF;text-shadow:0 0 20px rgba(0,245,255,.4),0 4px 26px rgba(0,0,0,.8)}
+html[data-time="cyber"] .v-kicker{color:rgba(255,42,133,.85)}
+html[data-time="cyber"] .v-hero .v-sub{color:rgba(190,226,244,.66)}
+
+/* ---------- 하단 컨트롤 (BGM·경량·테마) ---------- */
+html[data-time="cyber"] .bgm{
+  border-color:rgba(0,245,255,.18);border-radius:2px;
+  background:linear-gradient(180deg,rgba(9,15,34,.88),rgba(6,9,22,.82));
+  box-shadow:0 12px 30px -20px #000,inset 0 1px 0 rgba(0,245,255,.14);
+  color:rgba(200,232,246,.6);
+}
+html[data-time="cyber"] .bgm[data-on="1"]{
+  color:#EAFEFF;border-color:rgba(255,42,133,.38);
+  background:linear-gradient(180deg,rgba(24,12,32,.78),rgba(10,8,22,.7));
+}
+html[data-time="cyber"] .bgm-host-top .bgm,
+html[data-time="cyber"] .bgm-host-intro .bgm{
+  background:rgba(0,245,255,.05);border-color:rgba(0,245,255,.14);
+  box-shadow:inset 0 1px 0 rgba(0,245,255,.12);
+}
+html[data-time="cyber"] .bgm-host-top .bgm[data-on="1"],
+html[data-time="cyber"] .bgm-host-intro .bgm[data-on="1"]{
+  background:linear-gradient(180deg,rgba(255,42,133,.14),rgba(0,245,255,.07));
+  border-color:rgba(255,42,133,.34);
+}
+html[data-time="cyber"] .bgm[data-playing="1"] .bgm-eq i{color:#00F5FF}
+html[data-time="cyber"] .bgm-state{color:rgba(170,206,228,.42)}
+html[data-time="cyber"] .bgm[data-on="1"] .bgm-state{color:rgba(0,245,255,.9)}
+html[data-time="cyber"] .bgm-div{background:rgba(0,245,255,.18)}
+html[data-time="cyber"] .bgm-vol::-webkit-slider-runnable-track{
+  background:linear-gradient(90deg,rgba(0,245,255,.92) 0%,rgba(139,92,246,.92) var(--fill,45%),rgba(190,226,244,.16) var(--fill,45%),rgba(190,226,244,.16) 100%);
+}
+html[data-time="cyber"] .bgm-vol::-webkit-slider-thumb{background:#EAFEFF;box-shadow:0 0 0 3px rgba(0,245,255,.18),0 2px 6px rgba(0,0,0,.5)}
+html[data-time="cyber"] .bgm-vol::-moz-range-progress{background:rgba(0,245,255,.9)}
+html[data-time="cyber"] .bgm-vol::-moz-range-thumb{background:#EAFEFF;box-shadow:0 0 0 3px rgba(0,245,255,.18)}
+html[data-time="cyber"] .lite-btn{
+  border-color:rgba(0,245,255,.18);border-radius:2px;color:rgba(200,232,246,.66);
+  background:linear-gradient(180deg,rgba(9,15,34,.88),rgba(6,9,22,.82));
+}
+html[data-time="cyber"] .lite-btn .bolt{color:#FFE94A}
+html[data-time="cyber"] .lite-btn:hover{color:#F0FDFF;border-color:rgba(255,233,74,.5)}
+html[data-time="cyber"] .lite-btn[aria-pressed="true"]{
+  background:linear-gradient(135deg,#FFE94A,#FF9A3C);border-color:rgba(255,233,74,.6);color:#1B1204;
+}
+html[data-time="cyber"] .lite-btn[aria-pressed="true"] .bolt{color:#1B1204}
+html[data-time="cyber"] .bgm-host-top .lite-btn{background:rgba(0,245,255,.05);border-color:rgba(0,245,255,.14)}
+html[data-time="cyber"] .bgm-host-top .lite-btn[aria-pressed="true"]{background:linear-gradient(135deg,#FFE94A,#FF9A3C);border-color:rgba(255,233,74,.6)}
+
+/* 테마 선택 버튼 */
+html[data-time="cyber"] .theme-ctl,
+html[data-time="cyber"] .bgm-host-intro .theme-ctl{
+  border-radius:2px;border-color:rgba(0,245,255,.16);
+  background:linear-gradient(180deg,rgba(9,15,34,.88),rgba(6,9,22,.82));
+  box-shadow:inset 0 1px 0 rgba(0,245,255,.12);
+}
+html[data-time="cyber"] .th-btn{color:rgba(190,226,244,.6);border-radius:2px}
+html[data-time="cyber"] .th-btn:hover{color:#F0FDFF;background:rgba(0,245,255,.12)}
+html[data-time="cyber"] .th-btn[aria-pressed="true"]{
+  color:#04101A;background:linear-gradient(135deg,#00F5FF,#8B5CF6);
+  box-shadow:0 0 16px -6px rgba(0,245,255,.9);
+}
+html[data-time="cyber"] .th-cycle,
+html[data-time="cyber"] .bgm-host-intro .th-cycle{
+  border-radius:2px;border-color:rgba(0,245,255,.18);color:rgba(200,232,246,.8);
+  background:linear-gradient(180deg,rgba(9,15,34,.88),rgba(6,9,22,.82));
+}
+html[data-time="cyber"] .th-cycle .th-ic{color:#00F5FF}
+
+/* ---------- 날씨 칩 ---------- */
+html[data-time="cyber"] .wx{color:rgba(214,238,250,.9)}
+html[data-time="cyber"] .wx-intro{
+  border:1px solid rgba(0,245,255,.16);border-radius:2px;
+  background:linear-gradient(180deg,rgba(9,15,34,.88),rgba(6,9,22,.72));
+  box-shadow:0 12px 30px -22px #000,inset 0 1px 0 rgba(0,245,255,.12);
+}
+html[data-time="cyber"] .wx-t{color:#F2FEFF}
+html[data-time="cyber"] .wx-city{color:rgba(0,245,255,.8)}
+html[data-time="cyber"] .wx-desc{color:rgba(190,226,244,.65)}
+
+/* ---------- 포커스 링 ---------- */
+html[data-time="cyber"] :focus-visible{outline:2px solid rgba(0,245,255,.85);outline-offset:3px}
+html[data-time="cyber"] ::selection{background:rgba(0,245,255,.3);color:#02121A}
+
+/* 좁은 화면: 그리드·스캔라인 밀도 낮춰 가독성·성능 확보 */
+@media (max-width:700px){
+  .cyber-grid{opacity:.38;background-size:auto,auto}
+  .cyber-v{object-position:center 60%}
+}
+@media (prefers-reduced-motion:reduce){
+  .cyber-v{transition-duration:.01s}
+}
+
+/* ---------- 전적 패널 (LoL · DBD) — 어두운 네이비로 통일 ---------- */
+html[data-time="cyber"] .lm{
+  border-color:rgba(139,92,246,.30);
+  background:
+    radial-gradient(120% 140% at 4% 0%, rgba(139,92,246,.20), transparent 56%),
+    radial-gradient(90% 120% at 98% 0%, rgba(0,245,255,.10), transparent 60%),
+    linear-gradient(158deg, rgba(14,20,46,.90), rgba(7,10,24,.93) 58%, rgba(5,7,17,.95));
+}
+html[data-time="cyber"] .dbd{
+  border-color:rgba(255,42,133,.28);
+  background:
+    radial-gradient(120% 140% at 2% 0%, rgba(255,42,133,.18), transparent 58%),
+    radial-gradient(90% 120% at 100% 0%, rgba(0,245,255,.09), transparent 62%),
+    linear-gradient(158deg, rgba(26,14,38,.90), rgba(9,8,22,.93) 58%, rgba(5,6,16,.95));
+}
+html[data-time="cyber"] .lm-note,
+html[data-time="cyber"] .dbd-note{
+  border-color:rgba(0,245,255,.26);background:rgba(0,245,255,.06);color:rgba(200,232,246,.72);
+}
+html[data-time="cyber"] .lm-note b,html[data-time="cyber"] .dbd-note b{color:#EAFEFF}
+html[data-time="cyber"] .lm-chip,html[data-time="cyber"] .dbd-chip{
+  border-color:rgba(0,245,255,.14);background:rgba(0,245,255,.05);color:rgba(190,226,244,.68);
+}
+html[data-time="cyber"] .lm-row,html[data-time="cyber"] .dbd-row{border-color:rgba(0,245,255,.10);background:rgba(0,245,255,.03)}
+
+/* ---------- 인트로 가독성: 중앙 스크림 ---------- */
+html[data-time="cyber"] .intro{position:relative}
+html[data-time="cyber"] .intro::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(58% 52% at 50% 40%, rgba(3,5,14,.80), rgba(3,5,14,.34) 62%, transparent 82%),
+    linear-gradient(180deg, rgba(3,5,14,.55) 0%, transparent 26%, transparent 74%, rgba(3,5,14,.62) 100%);
+}
+html[data-time="cyber"] .intro-inner{position:relative;z-index:1}
+html[data-time="cyber"] .title{text-shadow:0 0 22px rgba(0,245,255,.6),0 0 52px rgba(255,42,133,.34),0 3px 30px rgba(0,0,0,.92),0 0 6px rgba(0,0,0,.8)}
+html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
+
 </style>
 <script>
-/* 첫 페인트 전에 경량 모드 설정을 적용해 무거운 효과가 한 프레임도 그려지지 않게 한다 */
+/* 첫 페인트 전에 경량 모드·테마를 적용해 깜빡임 없이 사이버펑크 기본값으로 시작한다 */
 (function(){try{
   if(localStorage.getItem('yshub.v1.lite.on')==='true'){document.documentElement.className+=' lite';}
-  var t = localStorage.getItem('yshub.v1.timeTheme');
-  if(t !== 'sunrise' && t !== 'noon' && t !== 'sunset' && t !== 'night'){
+  var t = localStorage.getItem('yshub.v1.theme2');
+  if(t !== 'cyber' && t !== 'auto' && t !== 'sunrise' && t !== 'noon' && t !== 'sunset' && t !== 'night'){
+    t = 'cyber';
+  }
+  if(t === 'auto'){
     var d = new Date();
     var h = new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 9 * 3600000).getHours();
     t = (h >= 5 && h <= 8) ? 'sunrise' : (h >= 9 && h <= 16) ? 'noon' : (h >= 17 && h <= 19) ? 'sunset' : 'night';
+    document.documentElement.setAttribute('data-theme-mode', 'auto');
   }
   document.documentElement.setAttribute('data-time', t);
 }catch(e){}})();
@@ -2472,24 +2925,38 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
 </head>
 <body data-screen="intro">
 
+<!-- ======================= CYBER BACKDROP (네온 야경 5종 · 크로스페이드) ======================= -->
+<div class="cyber-stage" id="cyberStage" aria-hidden="true">
+  <video class="cyber-v" data-clip="0" muted loop playsinline preload="auto" poster="bg-01-media.jpg" src="bg-01-media.mp4"></video>
+  <video class="cyber-v" data-clip="1" muted loop playsinline preload="metadata" poster="bg-02-gaming.jpg" data-src="bg-02-gaming.mp4"></video>
+  <video class="cyber-v" data-clip="2" muted loop playsinline preload="metadata" poster="bg-03-campus.jpg" data-src="bg-03-campus.mp4"></video>
+  <video class="cyber-v" data-clip="3" muted loop playsinline preload="metadata" poster="bg-04-dday.jpg" data-src="bg-04-dday.mp4"></video>
+  <video class="cyber-v" data-clip="4" muted loop playsinline preload="metadata" poster="bg-05-ai.jpg" data-src="bg-05-ai.mp4"></video>
+  <div class="cyber-veil"></div>
+  <div class="cyber-grid"></div>
+  <div class="cyber-scan"></div>
+</div>
+
 <!-- ======================= BGM ======================= -->
+<!-- Rosa Walton — I Really Want to Stay At Your House · Cyberpunk Edit (0.86x slowed + 리버브, -14 LUFS) -->
 <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
 <div class="bgm-host bgm-host-intro" id="bgmHostIntro">
   <button class="lite-btn" id="liteBtn" type="button" aria-pressed="false" aria-label="경량 모드 켜기" title="경량 모드 — 배경 효과를 줄여 저사양 노트북에서도 부드럽게">
     <span class="bolt" aria-hidden="true">⚡</span><span class="lite-txt">경량</span>
   </button>
-  <div class="theme-ctl" id="themeCtl" role="group" aria-label="시간대 테마">
-    <button class="th-btn th-auto" type="button" data-theme-set="auto" aria-pressed="true" title="현재 시각에 맞춰 자동">자동</button>
+  <div class="theme-ctl" id="themeCtl" role="group" aria-label="테마 선택">
+    <button class="th-btn th-cyber" type="button" data-theme-set="cyber" aria-pressed="true" title="사이버펑크 네온 테마 (기본)" aria-label="사이버펑크 테마"><span class="th-ic" aria-hidden="true">◈</span><span class="th-lbl">사이버</span></button>
+    <button class="th-btn th-auto" type="button" data-theme-set="auto" aria-pressed="false" title="현재 시각에 맞춰 자동">자동</button>
     <button class="th-btn" type="button" data-theme-set="sunrise" aria-pressed="false" title="일출 테마" aria-label="일출 테마"><span class="th-ic" aria-hidden="true">🌅</span><span class="th-lbl">일출</span></button>
     <button class="th-btn" type="button" data-theme-set="noon" aria-pressed="false" title="정오 테마" aria-label="정오 테마"><span class="th-ic" aria-hidden="true">☀️</span><span class="th-lbl">정오</span></button>
     <button class="th-btn" type="button" data-theme-set="sunset" aria-pressed="false" title="일몰 테마" aria-label="일몰 테마"><span class="th-ic" aria-hidden="true">🌆</span><span class="th-lbl">일몰</span></button>
     <button class="th-btn" type="button" data-theme-set="night" aria-pressed="false" title="심야 테마" aria-label="심야 테마"><span class="th-ic" aria-hidden="true">🌃</span><span class="th-lbl">심야</span></button>
   </div>
-  <button class="th-cycle" id="thCycle" type="button" aria-label="시간대 테마 바꾸기">
-    <span class="th-ic" id="thCycleIc" aria-hidden="true">🌆</span><span id="thCycleTxt">일몰</span>
+  <button class="th-cycle" id="thCycle" type="button" aria-label="테마 바꾸기">
+    <span class="th-ic" id="thCycleIc" aria-hidden="true">◈</span><span id="thCycleTxt">사이버</span>
   </button>
   <div class="bgm" id="bgmBar" data-on="1" data-playing="0">
-    <button class="bgm-btn" id="bgmToggle" type="button" aria-pressed="true" aria-label="배경 음악 끄기" title="Steve Lacy - Oh Yeah · 배경 음악 켜기 / 끄기" data-track="Steve Lacy - Oh Yeah">
+    <button class="bgm-btn" id="bgmToggle" type="button" aria-pressed="true" aria-label="배경 음악 끄기" title="Rosa Walton - I Really Want to Stay At Your House (Cyberpunk Edit) · 배경 음악 켜기 / 끄기" data-track="Rosa Walton - I Really Want to Stay At Your House (Cyberpunk Edit)">
       <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="bgm-label" aria-hidden="true">BGM</span>
       <span class="bgm-state" id="bgmState" aria-hidden="true">ON</span>
@@ -2643,30 +3110,30 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
 
 <!-- icon sprites -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.2l5.2 2.8L10 14.8z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.6l5 3.4-5 3.4z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.4v9.2L12 21l-8-4.4V7.4z"/><path d="M4 7.4l8 4.4 8-4.4"/><path d="M12 11.8V21"/></symbol>
-  <symbol id="i-pad" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="10" rx="4.5"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="16" cy="11.6" r="1" fill="currentColor" stroke="none"/><circle cx="18" cy="13.9" r="1" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-hook" viewBox="0 0 24 24"><path d="M15 3v7.5a5.5 5.5 0 1 1-11 0"/><path d="M4 10.5l-1.5 3M4 10.5l2.6 1.8"/><path d="M11 3h6"/></symbol>
-  <symbol id="i-steam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="14.4" cy="9.6" r="3.1"/><circle cx="8.6" cy="14.6" r="2"/><path d="M10.5 13.4l1.4-1.4"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M6.5 20.5v-6M11 20.5V4.5M15.5 20.5v-9M20 20.5v-4"/></symbol>
-  <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V9.6L12 4l7 5.6V21"/><path d="M9.5 21v-5.5h5V21"/></symbol>
-  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/><path d="M7 8h6"/></symbol>
-  <symbol id="i-drive" viewBox="0 0 24 24"><path d="M9.4 3h5.2l6 10.4-2.6 4.5H6l-2.6-4.5z"/><path d="M9.4 3L6 8.9l3.4 5.9M14.6 3l3.4 5.9M6 17.9h12"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12.2c0 3.7-3.8 6.7-8.5 6.7-1 0-2-.2-2.9-.4L4 20.5l1.3-3.6C4.1 15.6 3.5 14 3.5 12.2 3.5 8.5 7.3 5.5 12 5.5s8.5 3 8.5 6.7z"/><path d="M8.6 12h6.8"/></symbol>
-  <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M12 4.2c-3.9 0-7 3.1-7 7v1.6h14V11.2c0-3.9-3.1-7-7-7z"/><path d="M4.6 12.8h14.8"/><path d="M8.4 14.8v1.6a2.4 2.4 0 0 0 2.4 2.4h2.4a2.4 2.4 0 0 0 2.4-2.4v-1.6"/></symbol>
-  <symbol id="i-tent" viewBox="0 0 24 24"><path d="M12 3.6L2.6 20.4h18.8z"/><path d="M9.4 20.4c0-2.7 1.2-4.7 2.6-4.7s2.6 2 2.6 4.7"/></symbol>
-  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8l8.4 4.6v9.2L12 21.2l-8.4-4.6V7.4z"/><path d="M3.6 7.4L12 12l8.4-4.6"/><path d="M12 12v9.2"/><path d="M6.9 11.5v2.3M17.1 11.5v2.3"/></symbol>
-  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M13.2 8.55 20.69 3.08 21.11 3.52 15.41 10.85Z"/><path d="M12.2 7.5 16.4 11.9"/><path d="M14.3 9.7 11.1 12.8"/><circle cx="10.2" cy="13.7" r="1.2"/></symbol>
-  <symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.7"/><path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2"/><circle cx="12" cy="12" r="1.35"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11.2 3.4l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L4.2 10.4l5.1-1.9z"/><path d="M18.4 15.2l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
-  <symbol id="i-burst" viewBox="0 0 24 24"><path d="M12 2.9v18.2"/><path d="M4.1 7.4l15.8 9.2"/><path d="M19.9 7.4L4.1 16.6"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M3.2 7.6 5.8 5h12.4l2.6 2.6v8.8L18.2 19H5.8L3.2 16.4z"/><path d="M3.2 7.6h17.6" opacity=".45"/><path d="M10.3 9.3 15.3 12l-5 2.7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M12 2.8 20.4 7.3v9.4L12 21.2 3.6 16.7V7.3z"/><path d="M10.4 8.5 15.7 12l-5.3 3.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 20 7.2v9.6L12 21l-8-4.2V7.2z"/><path d="M4 7.2 12 11.6l8-4.4"/><path d="M12 11.6V21"/><path d="M4 12.6 8 10.4M20 12.6 16 10.4" opacity=".5"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><path d="M6.8 8h10.4l3.2 3.4-1.7 6.3-3.3-2H8.6l-3.3 2-1.7-6.3z"/><path d="M8 10.9v2.8M6.6 12.3h2.8"/><circle cx="15.6" cy="11.3" r="1" fill="currentColor" stroke="none"/><circle cx="17.7" cy="13.3" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-hook" viewBox="0 0 24 24"><path d="M15.6 3v6.4a5.6 5.6 0 1 1-11.2 0"/><path d="M4.4 9.4 2.9 12.7M4.4 9.4 7.1 11.2"/><path d="M11.4 3h7"/><path d="M15.6 3v2.6" opacity=".6"/></symbol>
+  <symbol id="i-steam" viewBox="0 0 24 24"><path d="M12 3.4 20.4 8.1v7.8L12 20.6 3.6 15.9V8.1z"/><circle cx="14.6" cy="9.6" r="2.7"/><circle cx="9" cy="14.4" r="1.8"/><path d="M10.8 12.8l1.6-1.4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.6 20.4h16.8"/><path d="M6.5 20.4v-5.6M10.9 20.4V8.6M15.3 20.4v-8.4M19.7 20.4v-3.2"/><path d="M6.5 12.6 10.9 6l4.4 3.1 4.4-4.5" opacity=".55" stroke-dasharray="1.4 1.6"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 20.8h18"/><path d="M5.4 20.8V9.2L12 3.6l6.6 5.6v11.6"/><path d="M9.4 20.8V15h5.2v5.8"/><path d="M12 3.6V1.7" opacity=".6"/><path d="M8.2 8.6h7.6" opacity=".4"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><path d="M3.4 4.6h17.2v11.2H3.4z"/><path d="M8.6 20.4h6.8M12 15.8v4.6"/><path d="M6.4 8.2h6.6M6.4 11.2h4.2" opacity=".7"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><path d="M10 3.2h4.4l6.2 10.2-2.6 4.4H6l-2.6-4.4z"/><path d="M10 3.2 6.4 9.2l3.6 6.2M14.4 3.2l3.4 6"/><path d="M6 17.8h12"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.4 4.6v9.6l-4 3.4H9.2L4.6 20.4l1.2-3.8H3.6V4.6z"/><path d="M8.4 9.4h7.4M8.4 12.4h4.6" opacity=".7"/></symbol>
+  <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M12 4c-3.9 0-7 3.1-7 7v1.6h14V11c0-3.9-3.1-7-7-7z"/><path d="M4.8 12.6h14.4"/><path d="M8.6 14.6v1.8a2.4 2.4 0 0 0 2.4 2.4h2a2.4 2.4 0 0 0 2.4-2.4v-1.8"/><path d="M9.4 8.4h5.2" opacity=".6"/></symbol>
+  <symbol id="i-tent" viewBox="0 0 24 24"><path d="M12 3.4 2.4 20.6h19.2z"/><path d="M9.2 20.6c0-2.8 1.2-4.8 2.8-4.8s2.8 2 2.8 4.8"/><path d="M12 3.4V1.8" opacity=".6"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20.4 7.4v9.2L12 21.2 3.6 16.6V7.4z"/><path d="M3.6 7.4 12 12l8.4-4.6"/><path d="M12 12v9.2"/><path d="M6.9 11.5v2.4M17.1 11.5v2.4" opacity=".7"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M13.2 8.6 20.8 3l.4.4L15.4 11z"/><path d="M12.2 7.5 16.4 11.9"/><path d="M14.3 9.7 11 12.9"/><path d="M10.4 12.6 5.8 17.2 3.2 20.8l3.6-2.6 4.6-4.6" opacity=".8"/><circle cx="10.2" cy="13.7" r="1.1"/></symbol>
+  <symbol id="i-aim" viewBox="0 0 24 24"><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21"/><circle cx="12" cy="12" r="5.4"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><path d="M6.6 6.6 9 9M15 15l2.4 2.4" opacity=".45"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11.2 3.4 13 8.4l5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.6 15.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="currentColor" opacity=".7" stroke="none"/></symbol>
+  <symbol id="i-burst" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.4l15.6 9.2M19.8 7.4 4.2 16.6"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
 <!-- ======================= INTRO ======================= -->
 <section id="intro" class="screen intro" aria-label="인트로">
   <div class="intro-inner">
-    <p class="kicker">해 질 무렵, 나만의 자리</p>
+    <p class="kicker">네온이 번지는 밤, 나만의 구역</p>
     <h1 class="title">시티 라운지</h1>
     <p class="title-en">CITY LOUNGE</p>
 
@@ -3243,7 +3710,7 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
         <header class="v-hero">
           <p class="v-kicker">1 / 5 · CITY LOUNGE</p>
           <h1 class="v-h1" id="v01h"><span class="num">01</span>MEDIA</h1>
-          <p class="v-sub">강변 불빛 다리<span class="dot">·</span>루프탑 테라스</p>
+          <p class="v-sub">네온 전광판 거리<span class="dot">·</span>심야 사인 타워</p>
         </header>
         <div class="view-body" data-slot="01"></div>
       </div>
@@ -3259,7 +3726,7 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
         <header class="v-hero">
           <p class="v-kicker">2 / 5 · CITY LOUNGE</p>
           <h1 class="v-h1" id="v02h"><span class="num">02</span>GAMING</h1>
-          <p class="v-sub">랜드마크 타워<span class="dot">·</span>고가 모노레일 거리</p>
+          <p class="v-sub">네온 와이어 도시<span class="dot">·</span>미래 고가 도로</p>
         </header>
         <div class="view-body" data-slot="02"></div>
       </div>
@@ -3275,7 +3742,7 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
         <header class="v-hero">
           <p class="v-kicker">3 / 5 · CITY LOUNGE</p>
           <h1 class="v-h1" id="v03h"><span class="num">03</span>CAMPUS &amp; SCHEDULE</h1>
-          <p class="v-sub">한적한 가로등<span class="dot">·</span>캠퍼스 타운 · 도서관 창가</p>
+          <p class="v-sub">도심 스카이라인<span class="dot">·</span>고층 빌딩 숲의 밤</p>
         </header>
         <div class="view-body" data-slot="03"></div>
       </div>
@@ -3291,7 +3758,7 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
         <header class="v-hero">
           <p class="v-kicker">4 / 5 · CITY LOUNGE</p>
           <h1 class="v-h1" id="v04h"><span class="num">04</span>D-DAY &amp; TASKS</h1>
-          <p class="v-sub">고층 스카이 라운지<span class="dot">·</span>탁 트인 스카이라인 전망대</p>
+          <p class="v-sub">항만 야경<span class="dot">·</span>네온 스카이라인 전망</p>
         </header>
         <div class="view-body" data-slot="04"></div>
       </div>
@@ -3307,7 +3774,7 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
         <header class="v-hero">
           <p class="v-kicker">5 / 5 · CITY LOUNGE</p>
           <h1 class="v-h1" id="v05h"><span class="num">05</span>AI &amp; TOOLS</h1>
-          <p class="v-sub">모던 유리 빌딩<span class="dot">·</span>하이테크 디스트릭트</p>
+          <p class="v-sub">네온 고속도로<span class="dot">·</span>심야 드라이브</p>
         </header>
         <div class="view-body" data-slot="05"></div>
       </div>
@@ -4413,7 +4880,7 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
     });
   })();
 
-  /* ---------------- BGM (Steve Lacy - Oh Yeah) ---------------- */
+  /* ---------------- BGM (Rosa Walton - I Really Want to Stay At Your House · Cyberpunk Edit) ---------------- */
   (function(){
     var audio   = $('#bgm');
     var bar     = $('#bgmBar');
@@ -4596,7 +5063,7 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
       return { ic:'🌤️', tx:'맑음' };
     }
 
-    function nightNow(){ return document.documentElement.getAttribute('data-time') === 'night'; }
+    function nightNow(){ var t = document.documentElement.getAttribute('data-time'); return t === 'night' || t === 'cyber'; }
 
     function paint(data){
       if(!data){ return; }
@@ -4678,17 +5145,17 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
   })();
 
   /* ============================================================
-     시간대 테마 — 🌅 일출 / ☀️ 정오 / 🌆 일몰 / 🌃 심야 (+자동)
+     테마 — ◈ 사이버펑크(기본) + 🌅 일출 / ☀️ 정오 / 🌆 일몰 / 🌃 심야 (+자동)
      ============================================================ */
   (function timeTheme(){
-    var KEY = 'timeTheme';
+    var KEY = 'theme2';                        /* 새 키: 기존 시간대 설정과 섞이지 않게 */
     var ORDER = ['sunrise', 'noon', 'sunset', 'night'];
-    var LABEL = { sunrise:'일출', noon:'정오', sunset:'일몰', night:'심야', auto:'자동' };
-    var ICON  = { sunrise:'🌅', noon:'☀️', sunset:'🌆', night:'🌃', auto:'🕒' };
-    var MODES = ['auto'].concat(ORDER);
+    var LABEL = { cyber:'사이버', sunrise:'일출', noon:'정오', sunset:'일몰', night:'심야', auto:'자동' };
+    var ICON  = { cyber:'◈', sunrise:'🌅', noon:'☀️', sunset:'🌆', night:'🌃', auto:'🕒' };
+    var MODES = ['cyber', 'auto'].concat(ORDER);
 
-    var saved = store.getRaw(KEY, 'auto');
-    var mode = (MODES.indexOf(saved) >= 0) ? saved : 'auto';
+    var saved = store.getRaw(KEY, 'cyber');
+    var mode = (MODES.indexOf(saved) >= 0) ? saved : 'cyber';
     var cur = null;
 
     function autoTheme(){
@@ -4711,7 +5178,7 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
       });
       var cycIc = $('#thCycleIc'), cycTxt = $('#thCycleTxt'), cycBtn = $('#thCycle');
       if(cycIc){ cycIc.textContent = ICON[active] || '🌆'; }
-      if(cycTxt){ cycTxt.textContent = (mode === 'auto' ? '자동 · ' : '') + (LABEL[active] || '일몰'); }
+      if(cycTxt){ cycTxt.textContent = (mode === 'auto' ? '자동 · ' : '') + (LABEL[active] || '사이버'); }
       if(cycBtn){ cycBtn.setAttribute('aria-label', '시간대 테마 ' + (mode === 'auto' ? '자동(' : '') + LABEL[active] + (mode === 'auto' ? ')에서' : '') + ' 다음으로 바꾸기'); }
     }
 
@@ -4723,7 +5190,7 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
         document.documentElement.setAttribute('data-time', next);
         var meta = document.querySelector('meta[name="theme-color"]');
         if(meta){
-          meta.setAttribute('content', next === 'noon' ? '#1B5CA6' : next === 'night' ? '#050714' : next === 'sunrise' ? '#2B2350' : '#131124');
+          meta.setAttribute('content', next === 'cyber' ? '#060712' : next === 'noon' ? '#1B5CA6' : next === 'night' ? '#050714' : next === 'sunrise' ? '#2B2350' : '#131124');
         }
         if(animate !== false){
           var fade = $('#themeFade');
@@ -4751,8 +5218,9 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
     if(cycleBtn){
       cycleBtn.addEventListener('click', function(){
         var active = (mode === 'auto') ? autoTheme() : mode;
-        var idx = ORDER.indexOf(active);
-        var next = ORDER[(idx + 1) % ORDER.length];
+        var LOOP = ['cyber'].concat(ORDER);
+        var idx = LOOP.indexOf(active);
+        var next = LOOP[(idx + 1) % LOOP.length];
         set(next);
       });
     }
@@ -5889,6 +6357,170 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
     var saved = 'lol';
     try{ saved = localStorage.getItem(KEY) || 'lol'; }catch(e){}
     pick(saved === 'dbd' ? 'dbd' : 'lol', { silent: true });
+  })();
+
+  /* ============================================================
+     🌃 CYBER BACKDROP — 네온 야경 5종
+     · 인트로·메인 허브: 9초마다 다음 야경으로 크로스페이드 순환
+     · 01~05 전용 화면: 그 소제목에 맞는 야경으로 전환하고 순환을 멈춤
+     · ⚡ 경량 모드·모션 최소화·화면 숨김: 재생 정지(정적 배경/포스터)
+     ============================================================ */
+  (function cyberBackdrop(){
+    var stage = document.getElementById('cyberStage');
+    if(!stage){ return; }
+    var vids = Array.prototype.slice.call(stage.querySelectorAll('.cyber-v'));
+    if(!vids.length){ return; }
+
+    var N       = vids.length;
+    var HOLD    = 9000;   /* 한 야경을 보여주는 시간 */
+    var FADE    = 1600;   /* 크로스페이드 시간(CSS transition과 동일) */
+    var cur     = -1;
+    var rotating = true;
+    var timer   = null;
+    var warmDone = false;
+
+    function rootAttr(name){ return document.documentElement.getAttribute(name); }
+    function isCyber(){ return rootAttr('data-time') === 'cyber'; }
+    function isLite(){ return document.documentElement.classList.contains('lite'); }
+    function reduced(){
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+    function pausedByContext(){
+      return !isCyber() || isLite() || reduced() || document.hidden;
+    }
+
+    /* src 는 data-src 로만 두고, 필요할 때 붙인다(첫 화면 외에는 순차 로딩) */
+    function ensure(i){
+      var v = vids[i];
+      if(!v){ return null; }
+      if(!v.getAttribute('src') && v.getAttribute('data-src')){
+        v.setAttribute('src', v.getAttribute('data-src'));
+      }
+      if(v.getAttribute('preload') !== 'auto'){ v.setAttribute('preload', 'auto'); }
+      return v;
+    }
+
+    function warmQueue(){
+      if(warmDone){ return; }
+      warmDone = true;
+      vids.forEach(function(v, i){
+        if(i === cur){ return; }
+        window.setTimeout(function(){ if(isCyber()){ ensure(i); } }, 2200 + i * 1400);
+      });
+    }
+
+    function play(v){
+      if(!v){ return; }
+      try{
+        var p = v.play();
+        if(p && typeof p.catch === 'function'){ p.catch(function(){}); }
+      }catch(e){}
+    }
+
+    function pause(v){ if(v){ try{ v.pause(); }catch(e){} } }
+
+    function show(i, opts){
+      opts = opts || {};
+      if(i < 0 || i >= N){ return; }
+      if(i === cur && !opts.force){ return; }
+      var next = ensure(i);
+      if(!next){ return; }
+      var prev = (cur >= 0) ? vids[cur] : null;
+      cur = i;
+      if(prev === next){ return; }
+
+      try{ next.currentTime = 0; }catch(e){}
+      next.classList.add('is-on');
+      if(prev){
+        prev.classList.remove('is-on');
+        window.setTimeout(function(){
+          if(vids.indexOf(prev) !== cur){ pause(prev); }
+        }, FADE);
+      }
+      if(!pausedByContext()){ play(next); }
+      /* 다음 클립은 미리 받아 페이드가 끊기지 않게 한다 */
+      var ahead = vids[(i + 1) % N];
+      if(ahead && isCyber()){ ensure((i + 1) % N); }
+      warmQueue();
+    }
+
+    function nextIndex(){
+      return (cur < 0) ? 0 : (cur + 1) % N;
+    }
+
+    function startTimer(){
+      stopTimer();
+      if(!isCyber() || isLite() || reduced() || document.hidden){ return; }
+      timer = window.setInterval(function(){
+        if(!rotating || !isCyber() || isLite() || document.hidden){ return; }
+        show(nextIndex());
+      }, HOLD);
+    }
+    function stopTimer(){ if(timer){ window.clearInterval(timer); timer = null; } }
+
+    function syncAll(){
+      if(!isCyber() || isLite() || reduced() || document.hidden){
+        vids.forEach(pause);
+        return;
+      }
+      if(cur < 0){ show(0); }
+      else { play(vids[cur]); }
+      startTimer();
+    }
+
+    /* --- 전용 화면: 소제목별 야경 --- */
+    function clipOfView(view){
+      var m = /^section-0([1-5])$/.exec(view || '');
+      return m ? (parseInt(m[1], 10) - 1) : -1;
+    }
+
+    function applyView(){
+      var view = document.body.getAttribute('data-view') || 'hub';
+      var idx = clipOfView(view);
+      if(idx >= 0){
+        rotating = false;
+        stopTimer();
+        show(idx);
+      }else{
+        rotating = true;
+        show(nextIndex());
+        startTimer();
+      }
+    }
+
+    /* --- 감시: 화면 전환 / 테마 / 경량 모드 / 탭 가시성 --- */
+    if('MutationObserver' in window){
+      new MutationObserver(function(){
+        if(document.body.getAttribute('data-view')){ applyView(); }
+      }).observe(document.body, { attributes:true, attributeFilter:['data-view'] });
+
+      new MutationObserver(function(){
+        if(isCyber()){
+          if(cur < 0){ show(0, { force:true }); }
+          syncAll();
+        }else{
+          stopTimer();
+          vids.forEach(pause);
+        }
+      }).observe(document.documentElement, { attributes:true, attributeFilter:['data-time','class'] });
+    }
+
+    document.addEventListener('litechange', function(e){
+      var on = e && e.detail ? e.detail.on : isLite();
+      if(on){ stopTimer(); vids.forEach(pause); }
+      else{ syncAll(); }
+    });
+
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){ stopTimer(); vids.forEach(pause); }
+      else{ syncAll(); }
+    });
+
+    /* 첫 진입: 테마가 사이버일 때만 재생 */
+    if(isCyber()){
+      show(0, { force:true });
+      startTimer();
+    }
   })();
 
 </script>
