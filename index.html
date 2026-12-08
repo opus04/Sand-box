@@ -418,8 +418,44 @@ body[data-screen="main"] .scene-in{opacity:1;visibility:visible}
 .enter:hover .enter-arrow{transform:translateX(3px)}
 .enter:active{transform:translateY(0)}
 .local-note{
-  margin:26px 0 0;
+  margin:24px 0 0;
   font-size:11.5px;letter-spacing:.06em;color:rgba(255,247,240,.78);text-shadow:0 1px 3px rgba(10,8,18,.55),0 2px 18px rgba(10,8,18,.75);
+}
+
+/* ---------- 인트로 · 건양대 스마트포털 바로가기 ---------- */
+.portal-wrap{margin:18px 0 0;display:flex;justify-content:center}
+.portal{
+  position:relative;display:inline-flex;align-items:center;gap:11px;
+  padding:10px 20px 10px 17px;border-radius:999px;
+  border:1px solid rgba(255,209,153,.30);
+  background:linear-gradient(135deg,rgba(255,209,153,.13),rgba(239,138,98,.09) 55%,rgba(180,155,230,.07));
+  color:#FFF1E0;text-decoration:none;
+  box-shadow:0 14px 34px -24px rgba(224,106,68,.85),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease,color .25s ease;
+}
+.portal::before{
+  content:"";width:5px;height:5px;flex:0 0 auto;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 10px 2px rgba(255,209,153,.65);
+}
+.portal-t{display:flex;flex-direction:column;gap:2px;text-align:left;line-height:1.15}
+.portal-t b{font-size:12.5px;font-weight:600;letter-spacing:.13em;color:#FFF5E9}
+.portal-t i{
+  font-family:var(--font-latin);font-style:normal;
+  font-size:8px;letter-spacing:.30em;text-indent:.30em;color:rgba(255,209,153,.72);
+}
+.portal-arrow{font-size:11px;color:rgba(255,209,153,.80);transition:transform .25s ease,color .25s ease}
+.portal:hover{
+  transform:translateY(-2px);border-color:rgba(255,209,153,.58);color:#FFF8F0;
+  background:linear-gradient(135deg,rgba(255,209,153,.22),rgba(239,138,98,.15) 55%,rgba(180,155,230,.12));
+  box-shadow:0 22px 44px -24px rgba(224,106,68,.95),inset 0 1px 0 rgba(255,255,255,.20);
+}
+.portal:hover .portal-arrow{transform:translate(2px,-2px);color:var(--gold)}
+.portal:focus-visible{outline:1px solid rgba(255,209,153,.7);outline-offset:3px}
+@media (max-width:560px){
+  .portal-wrap{margin-top:16px}
+  .portal{padding:9px 16px 9px 14px;gap:9px}
+  .portal-t b{font-size:11.5px;letter-spacing:.1em}
+  .portal-t i{font-size:7.5px}
 }
 
 /* ============================================================
@@ -2663,6 +2699,13 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
       <span class="enter-label">시작하기</span>
       <span class="enter-arrow" aria-hidden="true">→</span>
     </button>
+
+    <div class="portal-wrap">
+      <a class="portal" href="https://smartky.kyu.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="건양대 스마트포털 로그인, 새 탭에서 열기">
+        <span class="portal-t"><b>건양대 스마트포털</b><i>SMART KY · LOGIN</i></span>
+        <span class="portal-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
 
     <p class="local-note">모든 기록은 이 브라우저에만 저장됩니다</p>
   </div>
