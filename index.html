@@ -3059,6 +3059,256 @@ html[data-time="cyber"] .emblem svg{
   document.documentElement.setAttribute('data-time', t);
 }catch(e){}})();
 </script>
+<style id="tv-hub-css">
+/* =====================================================================
+   NIGHT CITY · TVING-STYLE HUB (2026-12-08)
+   헤더 탭 · 와이드 히어로 배너 · 세로형 포스터 레일
+   ===================================================================== */
+#main .deck{display:none !important}
+#main .strip{
+  display:flex;align-items:center;gap:10px;
+  max-width:1680px;margin:0 auto;padding:9px clamp(16px,3vw,44px) 0;
+  background:none;border:0;box-shadow:none;
+  font-size:11.5px;color:rgba(214,232,246,.62)
+}
+#main .strip .who-name{color:rgba(238,250,255,.9);font-weight:600;letter-spacing:.02em}
+#main .strip .strip-right{margin-left:auto;color:rgba(180,206,224,.5);font-size:10.5px}
+#main .strip .strip-smart{font-size:10.5px}
+
+/* ---------- 상단 바 (TVING) ---------- */
+.tv-topbar{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;gap:16px;
+  height:66px;padding:0 clamp(14px,2.6vw,40px);
+  background:linear-gradient(180deg,rgba(4,7,16,.92) 0%,rgba(4,7,16,.62) 60%,rgba(4,7,16,0) 100%);
+  backdrop-filter:blur(12px) saturate(1.2);
+  -webkit-backdrop-filter:blur(12px) saturate(1.2);
+  transition:background .3s ease,box-shadow .3s ease;
+}
+.tv-topbar.is-solid{
+  background:rgba(4,7,16,.95);
+  box-shadow:0 1px 0 rgba(120,200,255,.10),0 18px 40px -34px #000;
+}
+.tv-logo{display:flex;align-items:center;gap:11px;padding:0;border:0;background:none;cursor:pointer;flex:0 0 auto}
+.tv-logo .brand-mark{width:24px;height:24px}
+.tv-logo-txt{display:flex;flex-direction:column;line-height:1.12;text-align:left}
+.tv-logo-txt b{font-size:13.5px;font-weight:700;letter-spacing:.14em;color:#F2FEFF;text-shadow:0 0 18px rgba(56,189,248,.45)}
+.tv-logo-txt span{font-family:var(--font-latin);font-size:8px;letter-spacing:.3em;color:rgba(56,189,248,.7)}
+
+.tv-tabs{display:flex;align-items:center;gap:4px;margin:0 auto;flex:0 1 auto;min-width:0}
+.tv-tab{
+  position:relative;display:flex;align-items:baseline;gap:6px;
+  padding:9px 14px;border:0;border-radius:9px;background:none;cursor:pointer;
+  color:rgba(196,220,238,.66);font-family:var(--font-latin);
+  font-size:12px;font-weight:600;letter-spacing:.1em;white-space:nowrap;
+  transition:color .2s ease,background .2s ease,transform .2s ease;
+}
+.tv-tab i{font-style:normal;font-size:9px;letter-spacing:.06em;opacity:.55}
+.tv-tab:hover{color:#EAF7FF;background:rgba(120,200,255,.08)}
+.tv-tab[aria-selected="true"]{color:#F6FDFF;background:rgba(120,200,255,.11)}
+.tv-tab::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;
+  background:var(--ac,#38BDF8);opacity:0;transform:scaleX(.4);
+  transition:opacity .22s ease,transform .22s ease;
+  box-shadow:0 0 12px var(--ac,#38BDF8);
+}
+.tv-tab[aria-selected="true"]::after{opacity:1;transform:scaleX(1)}
+
+.tv-top-right{display:flex;align-items:center;gap:9px;flex:0 0 auto;margin-left:auto}
+.tv-search{display:flex;align-items:center;gap:4px;height:32px;padding:0 4px 0 10px;
+  border:1px solid rgba(120,200,255,.18);border-radius:999px;background:rgba(10,22,36,.55);max-width:210px}
+.tv-search:focus-within{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+.tv-search .engine{display:none}
+.tv-search #q{font-size:12px;width:100%;min-width:60px}
+
+/* ---------- 히어로 ---------- */
+#tvHub{position:relative;z-index:1;width:100%;max-width:1680px;margin:0 auto;padding:0 0 clamp(30px,5vh,60px)}
+.tv-hero{
+  position:relative;isolation:isolate;
+  display:flex;align-items:flex-end;
+  min-height:clamp(340px,52vh,560px);
+  padding:clamp(22px,4vw,60px) clamp(20px,4.4vw,64px) clamp(56px,7vh,84px);
+  overflow:hidden;
+}
+.tv-hero::before{ /* 텍스트 가독용 좌측 베일 (야경은 최소한만 덮는다) */
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(96deg,rgba(3,7,16,.80) 0%,rgba(3,7,16,.52) 34%,rgba(3,7,16,.10) 62%,rgba(3,7,16,0) 100%),
+    linear-gradient(180deg,rgba(3,7,16,.42) 0%,rgba(3,7,16,0) 34%,rgba(3,7,16,.18) 76%,rgba(3,7,16,.82) 100%);
+}
+.tv-hero-copy{max-width:min(720px,74%);transition:opacity .34s ease,transform .34s ease}
+.tv-hero-copy.is-swap{opacity:0;transform:translateY(10px)}
+.tv-hero-kicker{
+  display:flex;align-items:center;gap:9px;margin:0 0 12px;
+  font-family:var(--font-latin);font-size:10.5px;font-weight:600;
+  letter-spacing:.28em;color:var(--ac,#38BDF8);text-transform:uppercase
+}
+.tv-hero-kicker::before{content:"";width:26px;height:1px;background:var(--ac,#38BDF8);box-shadow:0 0 10px var(--ac,#38BDF8)}
+.tv-hero-title{
+  margin:0;font-family:var(--font-latin);font-weight:800;
+  font-size:clamp(42px,6.2vw,96px);line-height:.94;letter-spacing:-.02em;color:#F7FDFF;
+  text-shadow:0 8px 40px rgba(0,0,0,.65),0 0 46px color-mix(in srgb,var(--ac,#38BDF8) 32%,transparent);
+}
+.tv-hero-sub{margin:14px 0 0;font-size:clamp(13px,1.2vw,17px);font-weight:600;letter-spacing:.02em;color:#DCEFFB}
+.tv-hero-desc{margin:10px 0 0;max-width:520px;font-size:clamp(11.5px,1vw,13.5px);line-height:1.7;color:rgba(206,228,242,.74)}
+.tv-hero-actions{display:flex;align-items:center;gap:10px;margin-top:clamp(16px,2.4vh,26px);flex-wrap:wrap}
+.tv-btn{
+  display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:999px;
+  border:1px solid transparent;cursor:pointer;text-decoration:none;
+  font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  transition:transform .18s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;
+}
+.tv-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.tv-btn-main{background:linear-gradient(135deg,#F8FBFF,#CFE9FF);color:#06121F;box-shadow:0 10px 30px -14px rgba(120,200,255,.9)}
+.tv-btn-main:hover{transform:translateY(-1px);box-shadow:0 14px 34px -12px rgba(120,200,255,1)}
+.tv-btn-ghost{background:rgba(255,255,255,.07);border-color:rgba(180,220,245,.22);color:#E7F6FF;backdrop-filter:blur(6px)}
+.tv-btn-ghost:hover{background:rgba(255,255,255,.13);border-color:rgba(180,220,245,.4)}
+
+.tv-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:4;
+  width:44px;height:44px;display:grid;place-items:center;
+  border:1px solid rgba(180,220,245,.2);border-radius:50%;
+  background:rgba(6,14,24,.42);backdrop-filter:blur(6px);color:#EAF8FF;
+  font-size:22px;line-height:1;cursor:pointer;opacity:.75;
+  transition:opacity .2s ease,background .2s ease,transform .2s ease;
+}
+.tv-arrow:hover{opacity:1;background:rgba(10,24,40,.72)}
+.tv-arrow.prev{left:clamp(8px,1.4vw,22px)}
+.tv-arrow.next{right:clamp(8px,1.4vw,22px)}
+
+.tv-dots{position:absolute;left:clamp(20px,4.4vw,64px);bottom:clamp(20px,3vh,30px);z-index:4;display:flex;align-items:center;gap:8px}
+.tv-dots button{
+  width:26px;height:3px;padding:0;border:0;border-radius:3px;cursor:pointer;
+  background:rgba(214,236,250,.26);transition:background .25s ease,width .25s ease,box-shadow .25s ease;
+}
+.tv-dots button[aria-selected="true"]{width:44px;background:var(--ac,#38BDF8);box-shadow:0 0 12px var(--ac,#38BDF8)}
+.tv-hero-index{
+  position:absolute;right:clamp(20px,4.4vw,64px);bottom:clamp(20px,3vh,30px);z-index:4;
+  display:flex;align-items:baseline;gap:5px;font-family:var(--font-latin);color:rgba(214,236,250,.5)
+}
+.tv-hero-index b{font-size:20px;color:#F4FCFF;font-weight:700;letter-spacing:.04em}
+.tv-hero-index span{font-size:11px;letter-spacing:.16em}
+
+/* ---------- 포스터 레일 ---------- */
+.tv-rail-wrap{
+  position:relative;
+  margin:clamp(6px,1.6vh,18px) clamp(10px,2vw,26px) 0;
+  padding:clamp(16px,2.4vh,26px) clamp(14px,2.2vw,34px) clamp(18px,2.6vh,28px);
+  border-radius:20px;
+  background:linear-gradient(170deg,rgba(6,13,24,.72),rgba(4,9,18,.86));
+  border:1px solid rgba(120,200,255,.10);
+  box-shadow:0 30px 70px -60px #000,inset 0 1px 0 rgba(190,230,255,.06);
+  backdrop-filter:blur(9px) saturate(1.1);
+  -webkit-backdrop-filter:blur(9px) saturate(1.1);
+}
+.tv-rail-head{display:flex;align-items:flex-end;gap:12px;margin:0 0 14px;padding:0 2px}
+.tv-rail-title{margin:0;display:flex;align-items:baseline;gap:10px;font-size:clamp(14px,1.35vw,18px);font-weight:700;letter-spacing:.01em;color:#F2FBFF}
+.tv-rail-title i{font-style:normal;font-family:var(--font-latin);font-size:11px;letter-spacing:.16em;color:var(--ac,#38BDF8);font-weight:700}
+.tv-rail-title em{font-style:normal;font-size:11.5px;font-weight:500;color:rgba(190,216,234,.55);letter-spacing:.02em}
+.tv-rail-sub{margin:0 0 2px;font-size:11px;color:rgba(180,208,228,.5)}
+.tv-rail-nav{margin-left:auto;display:flex;gap:6px}
+.tv-rail-nav button{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid rgba(150,200,230,.18);background:rgba(255,255,255,.04);
+  color:#D9EFFC;font-size:15px;line-height:1;cursor:pointer;transition:background .18s ease,border-color .18s ease
+}
+.tv-rail-nav button:hover{background:rgba(120,200,255,.14);border-color:rgba(120,200,255,.4)}
+
+.tv-rail{
+  display:grid;grid-auto-flow:column;grid-auto-columns:clamp(138px,11.6vw,182px);
+  gap:clamp(10px,1.1vw,16px);
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  padding:2px 2px 8px;scrollbar-width:none;
+}
+.tv-rail::-webkit-scrollbar{display:none}
+.tv-card{
+  position:relative;display:block;cursor:pointer;text-decoration:none;
+  border:0;padding:0;background:none;text-align:left;color:inherit;
+  scroll-snap-align:start;
+  transition:transform .26s cubic-bezier(.2,.8,.3,1);
+}
+.tv-card:hover,.tv-card:focus-visible{transform:translateY(-6px);outline:none}
+.tv-card-art{
+  position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:12px;
+  background:#06101C;
+  border:1px solid rgba(150,200,230,.14);
+  box-shadow:0 16px 34px -26px #000;
+  transition:border-color .26s ease,box-shadow .26s ease;
+}
+.tv-card-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.3,1),filter .3s ease}
+.tv-card:hover .tv-card-art{border-color:color-mix(in srgb,var(--ac,#38BDF8) 55%,transparent);box-shadow:0 22px 44px -22px color-mix(in srgb,var(--ac,#38BDF8) 55%,transparent)}
+.tv-card:hover .tv-card-art img{transform:scale(1.045);filter:saturate(1.1) brightness(1.06)}
+.tv-card-art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(180deg,transparent 52%,rgba(2,6,12,.55) 100%);
+}
+.tv-card-play{
+  position:absolute;right:9px;bottom:9px;z-index:2;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(6,14,24,.62);border:1px solid rgba(190,230,255,.24);
+  opacity:0;transform:translateY(4px);transition:opacity .22s ease,transform .22s ease;
+}
+.tv-card-play svg{width:12px;height:12px;stroke:#EAF8FF;fill:none;stroke-width:2.4}
+.tv-card:hover .tv-card-play{opacity:1;transform:translateY(0)}
+.tv-card-meta{padding:9px 2px 0}
+.tv-card-meta b{display:block;font-size:12.5px;font-weight:600;color:#EDF9FF;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-card-meta span{display:block;margin-top:3px;font-size:10.5px;color:rgba(170,200,220,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-card-tag{
+  position:absolute;left:8px;top:8px;z-index:2;
+  padding:3px 7px;border-radius:5px;font-family:var(--font-latin);
+  font-size:8.5px;font-weight:700;letter-spacing:.12em;
+  color:#04121C;background:var(--ac,#38BDF8);opacity:.92;
+}
+
+/* ---------- 아래 확장 패널 (전적 · D-DAY) ---------- */
+.tv-extra:empty{display:none}
+.tv-extra{margin:clamp(14px,2.4vh,22px) clamp(10px,2vw,26px) 0}
+.tv-extra .p-body{
+  height:auto !important;
+  padding:clamp(16px,2.4vh,24px) clamp(14px,2vw,26px);
+  border-radius:20px;
+  background:linear-gradient(170deg,rgba(6,13,24,.78),rgba(4,9,18,.9));
+  border:1px solid rgba(120,200,255,.10);
+  box-shadow:0 30px 70px -60px #000,inset 0 1px 0 rgba(190,230,255,.06);
+  backdrop-filter:blur(9px) saturate(1.1);
+}
+.tv-extra .tiles{display:none !important}
+.tv-extra .gm-switch{margin-top:0}
+
+/* ---------- 푸터 ---------- */
+.tv-foot{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  max-width:1680px;margin:clamp(26px,5vh,52px) auto 0;padding:0 clamp(20px,4vw,60px);
+  font-size:10.5px;color:rgba(150,180,200,.42);letter-spacing:.04em
+}
+.tv-foot b{color:rgba(190,220,238,.6);font-weight:600}
+.tv-foot .sep{opacity:.4}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1180px){
+  .tv-search{display:none}
+  .tv-tab{padding:8px 10px;font-size:11px}
+}
+@media (max-width:900px){
+  .tv-topbar{height:auto;flex-wrap:wrap;gap:8px;padding:10px 14px 8px}
+  .tv-tabs{order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin:0;justify-content:flex-start}
+  .tv-tabs::-webkit-scrollbar{display:none}
+  .tv-tab{font-size:10.5px;padding:7px 9px}
+  .tv-top-right{margin-left:auto;gap:6px}
+  .topbar-clock{display:none}
+  .tv-hero{min-height:clamp(320px,54vh,440px);padding:20px 18px 58px}
+  .tv-hero-copy{max-width:100%}
+  .tv-hero-desc{max-width:100%;font-size:11.5px}
+  .tv-arrow{display:none}
+  .tv-rail{grid-auto-columns:43vw}
+  .tv-rail-wrap{margin:6px 10px 0;padding:14px 12px 16px}
+  .tv-rail-sub{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .tv-card,.tv-hero-copy,.tv-card-art img{transition:none}
+}
+html.lite .tv-rail-wrap,html.lite .tv-extra .p-body,html.lite .tv-topbar{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+
+</style>
 </head>
 <body data-screen="intro">
 
@@ -3075,7 +3325,7 @@ html[data-time="cyber"] .emblem svg{
 </div>
 
 <!-- ======================= BGM ======================= -->
-<!-- Samuel Kim — I Really Want To Stay At Your House (deadrose slowed + reverb) · -15 LUFS, 128kbps, 2.5s in / 4s out 페이드 루프 -->
+<!-- Samuel Kim — I Really Want To Stay At Your House (8D 입체음향) · -15 LUFS · 128kbps · 2s in / 3.5s out 페이드 루프 -->
 <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
 <div class="bgm-host bgm-host-intro" id="bgmHostIntro">
   <button class="lite-btn" id="liteBtn" type="button" aria-pressed="false" aria-label="경량 모드 켜기" title="경량 모드 — 배경 효과를 줄여 저사양 노트북에서도 부드럽게">
@@ -3093,7 +3343,7 @@ html[data-time="cyber"] .emblem svg{
     <span class="th-ic" id="thCycleIc" aria-hidden="true">◈</span><span class="th-ic-cy" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-cyber"/></svg></span><span id="thCycleTxt">사이버</span>
   </button>
   <div class="bgm" id="bgmBar" data-on="1" data-playing="0">
-    <button class="bgm-btn" id="bgmToggle" type="button" aria-pressed="true" aria-label="배경 음악 끄기" title="Samuel Kim - I Really Want To Stay At Your House (slowed + reverb) · 배경 음악 켜기 / 끄기" data-track="Samuel Kim - I Really Want To Stay At Your House (slowed + reverb)">
+    <button class="bgm-btn" id="bgmToggle" type="button" aria-pressed="true" aria-label="배경 음악 끄기" title="Samuel Kim - I Really Want To Stay At Your House (8D) · 배경 음악 켜기 / 끄기" data-track="Samuel Kim - I Really Want To Stay At Your House (8D)">
       <span class="bgm-eq" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#n-wave"/></svg></span>
       <span class="bgm-label" aria-hidden="true">BGM</span>
       <span class="bgm-state" id="bgmState" aria-hidden="true">ON</span>
@@ -3428,24 +3678,31 @@ html[data-time="cyber"] .emblem svg{
       </div>
   </div>
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true"></div>
-      <div class="brand-text"><b>나이트 시티</b><span>NIGHT CITY</span></div>
-    </div>
+  <header class="topbar tv-topbar">
+    <button class="tv-logo" id="tvLogo" type="button" aria-label="나이트 시티 첫 화면으로">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="tv-logo-txt"><b>나이트 시티</b><span>NIGHT CITY</span></span>
+    </button>
 
-    <form class="search" id="searchForm" role="search" autocomplete="off">
-      <div class="engine" role="radiogroup" aria-label="검색 엔진 선택">
-        <input type="radio" name="engine" id="engG" value="google" checked>
-        <label for="engG">Google</label>
-        <input type="radio" name="engine" id="engY" value="youtube">
-        <label for="engY">YouTube</label>
-      </div>
-      <input id="q" type="search" placeholder="검색어 입력" aria-label="검색어" enterkeyhint="search">
-      <button class="go" type="submit" aria-label="검색 실행">↵</button>
-    </form>
+    <nav class="tv-tabs" role="tablist" aria-label="소제목 선택">
+      <button class="tv-tab" type="button" role="tab" aria-selected="true" style="--ac:#38BDF8"><i>01</i>MEDIA</button>
+      <button class="tv-tab" type="button" role="tab" aria-selected="false" style="--ac:#FFB020"><i>02</i>GAMING</button>
+      <button class="tv-tab" type="button" role="tab" aria-selected="false" style="--ac:#2DD4BF"><i>03</i>CAMPUS</button>
+      <button class="tv-tab" type="button" role="tab" aria-selected="false" style="--ac:#FB7185"><i>04</i>D-DAY</button>
+      <button class="tv-tab" type="button" role="tab" aria-selected="false" style="--ac:#818CF8"><i>05</i>AI</button>
+    </nav>
 
-    <div class="top-right">
+    <div class="top-right tv-top-right">
+      <form class="search tv-search" id="searchForm" role="search" autocomplete="off">
+        <div class="engine" role="radiogroup" aria-label="검색 엔진 선택">
+          <input type="radio" name="engine" id="engG" value="google" checked>
+          <label for="engG">Google</label>
+          <input type="radio" name="engine" id="engY" value="youtube">
+          <label for="engY">YouTube</label>
+        </div>
+        <input id="q" type="search" placeholder="검색" aria-label="검색어" enterkeyhint="search">
+        <button class="go" type="submit" aria-label="검색 실행">↵</button>
+      </form>
       <div class="bgm-host bgm-host-top" id="bgmHostTop"></div>
       <div class="wx" id="wxTop" data-state="pending" aria-hidden="true"><span class="wx-ic">🌤️</span><svg class="wxi" aria-hidden="true"><use href="#n-wx"/></svg><span class="wx-t">--°</span><span class="wx-city">대전</span></div>
       <div class="topbar-clock">
@@ -3463,6 +3720,44 @@ html[data-time="cyber"] .emblem svg{
     <a class="strip-smart" href="https://smartky.kyu.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="건양대 스마트포털 로그인, 새 탭에서 열기">건양대 스마트포털 <svg class="tgo-i" aria-hidden="true"><use href="#n-ne"/></svg></a>
     <span class="strip-right">저장 <b id="lastSave">—</b></span>
   </div>
+
+
+  <!-- ============ TVING STYLE HUB (탭 · 히어로 · 포스터 레일) ============ -->
+  <section id="tvHub" aria-label="나이트 시티 허브">
+    <div class="tv-hero" id="tvHero" style="--ac:#38BDF8;--ac2:#818CF8">
+      <div class="tv-hero-copy">
+        <p class="tv-hero-kicker" id="tvHeroKicker">NIGHT CITY · 01 SELECT</p>
+        <h2 class="tv-hero-title" id="tvHeroTitle">MEDIA</h2>
+        <p class="tv-hero-sub" id="tvHeroSub">미디어 · 스트리밍</p>
+        <p class="tv-hero-desc" id="tvHeroDesc">영상 · 음악 · 쇼핑으로 바로 건너가는 미디어 존.</p>
+        <div class="tv-hero-actions" id="tvHeroActions"></div>
+      </div>
+      <button class="tv-arrow prev" id="tvPrev" type="button" aria-label="이전 소제목">‹</button>
+      <button class="tv-arrow next" id="tvNext" type="button" aria-label="다음 소제목">›</button>
+      <div class="tv-dots" id="tvDots" role="tablist" aria-label="소제목 배너 선택"></div>
+      <div class="tv-hero-index" aria-hidden="true"><b id="tvIdxCur">01</b><span>/ 05</span></div>
+    </div>
+
+    <div class="tv-rail-wrap">
+      <div class="tv-rail-head">
+        <h3 class="tv-rail-title" id="tvRailTitle"><i>01</i>MEDIA<em>— 바로가기</em></h3>
+        <p class="tv-rail-sub" id="tvRailSub"></p>
+        <div class="tv-rail-nav">
+          <button id="tvRailPrev" type="button" aria-label="포스터 왼쪽으로">‹</button>
+          <button id="tvRailNext" type="button" aria-label="포스터 오른쪽으로">›</button>
+        </div>
+      </div>
+      <div class="tv-rail" id="tvRail"></div>
+    </div>
+
+    <div class="tv-extra" id="tvExtra"></div>
+
+    <footer class="tv-foot">
+      <b>NIGHT CITY</b><span class="sep">·</span>
+      <span>오윤석 · 건양대학교 의료IT공학과</span><span class="sep">·</span>
+      <span>모든 기록은 이 브라우저에만 저장됩니다</span>
+    </footer>
+  </section>
 
   <main class="deck">
 
@@ -5059,7 +5354,7 @@ html[data-time="cyber"] .emblem svg{
     });
   })();
 
-  /* ---------------- BGM (Samuel Kim - I Really Want To Stay At Your House · slowed + reverb) ---------------- */
+  /* ---------------- BGM (Samuel Kim - I Really Want To Stay At Your House · 8D) ---------------- */
   (function(){
     var audio   = $('#bgm');
     var bar     = $('#bgmBar');
@@ -6683,6 +6978,20 @@ html[data-time="cyber"] .emblem svg{
       }).observe(document.documentElement, { attributes:true, attributeFilter:['data-time','class'] });
     }
 
+    /* 히어로 탭 → 해당 야경 클립으로 고정 (citi:clip) */
+    document.addEventListener('citi:clip', function(e){
+      var i = (e && e.detail && typeof e.detail.index === 'number') ? e.detail.index : -1;
+      if(i < 0 || i >= N){ return; }
+      rotating = false;
+      stopTimer();
+      show(i, { force: true });
+    });
+    document.addEventListener('citi:rotate', function(){
+      rotating = true;
+      show(nextIndex());
+      startTimer();
+    });
+
     document.addEventListener('litechange', function(e){
       var on = e && e.detail ? e.detail.on : isLite();
       if(on){ stopTimer(); vids.forEach(pause); }
@@ -6700,6 +7009,331 @@ html[data-time="cyber"] .emblem svg{
       startTimer();
     }
   })();
+
+</script>
+
+<script>
+/* =====================================================================
+   NIGHT CITY · TVING HUB — 탭 / 히어로 / 포스터 레일
+   ===================================================================== */
+(function(){
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var SECTIONS = [
+    {
+      key: '01', id: 'section-01', name: 'MEDIA', ko: '미디어 · 스트리밍',
+      desc: '영상 · 음악 · 쇼핑으로 바로 건너가는 미디어 존. 오늘의 재생 목록부터 배송 조회까지 한 줄로.',
+      accent: '#38BDF8', accent2: '#818CF8', clip: 0,
+      cta: { label: 'YouTube 열기', href: 'https://www.youtube.com' },
+      items: [
+        { art: 'posters/01-youtube.svg', name: 'YouTube', tag: '영상 · 음악', href: 'https://www.youtube.com', badge: 'STREAM' },
+        { art: 'posters/02-prime.svg',   name: 'Prime Video', tag: '아마존 오리지널', href: 'https://www.primevideo.com', badge: 'ORIGINAL' },
+        { art: 'posters/03-amazon.svg',  name: 'Amazon', tag: '쇼핑 · 배송 조회', href: 'https://www.amazon.com', badge: 'SHOP' }
+      ]
+    },
+    {
+      key: '02', id: 'section-02', name: 'GAMING', ko: '게임 · 전적',
+      desc: '주력 게임 7종 바로가기와 LoL · DBD 최근 전적, AI 분석까지 이어지는 게임 존.',
+      accent: '#FFB020', accent2: '#FB7185', clip: 1,
+      cta: { label: 'OP.GG 전적 열기', href: 'https://www.op.gg' },
+      items: [
+        { art: 'posters/04-dbd.svg',        name: 'Dead by Daylight', tag: '생존 · 비대칭 공포', href: 'https://deadbydaylight.com', badge: 'HORROR' },
+        { art: 'posters/05-helldivers.svg', name: 'HELLDIVERS 2', tag: '협동 슈터 · Steam', href: 'https://store.steampowered.com/app/553850/HELLDIVERS_2/', badge: 'CO-OP' },
+        { art: 'posters/06-rimworld.svg',   name: 'RimWorld', tag: '콜로니 시뮬레이션', href: 'https://rimworldgame.com', badge: 'SIM' },
+        { art: 'posters/07-minecraft.svg',  name: 'Minecraft', tag: '샌드박스 · 공식', href: 'https://www.minecraft.net/ko-kr', badge: 'SANDBOX' },
+        { art: 'posters/08-lol.svg',        name: 'League of Legends', tag: 'MOBA · 한국 공식', href: 'https://www.leagueoflegends.com/ko-kr/', badge: 'MOBA' },
+        { art: 'posters/09-valorant.svg',   name: 'VALORANT', tag: '택티컬 FPS · 라이엇', href: 'https://playvalorant.com/ko-kr/', badge: 'FPS' },
+        { art: 'posters/10-opgg.svg',       name: 'OP.GG', tag: '전적 · 지표 분석', href: 'https://www.op.gg', badge: 'STATS' }
+      ]
+    },
+    {
+      key: '03', id: 'section-03', name: 'CAMPUS', ko: '학사 · 일정',
+      desc: '건양대 스마트포털과 LMS, 과제 자료, 주간 시간표와 월간 달력까지 학기 운영을 한 화면에.',
+      accent: '#2DD4BF', accent2: '#38BDF8', clip: 2,
+      cta: { label: '시간표 · 달력 열기', view: 'section-03' },
+      items: [
+        { art: 'posters/11-smartky.svg',  name: '건양대 스마트포털', tag: '학사 · 성적 · 등록', href: 'https://smartky.kyu.ac.kr/', badge: 'KYU' },
+        { art: 'posters/12-lms.svg',      name: 'LMS', tag: '강의 · 과제 제출', href: 'https://lms.konyang.ac.kr', badge: 'CLASS' },
+        { art: 'posters/13-drive.svg',    name: 'Google Drive', tag: '과제 · 자료 보관', href: 'https://drive.google.com', badge: 'FILES' },
+        { art: 'posters/14-teams.svg',    name: 'Teams', tag: '팀 과제 · 화상 회의', href: 'https://teams.microsoft.com', badge: 'MEET' },
+        { art: 'posters/15-timetable.svg', name: '주간 시간표', tag: '7교시 · 2026-2학기', view: 'section-03', focus: '#ttWrap', badge: 'WEEK' },
+        { art: 'posters/16-calendar.svg', name: '월간 달력', tag: '일정 · 메모 한눈에', view: 'section-03', focus: '#calendar', badge: 'MONTH' }
+      ]
+    },
+    {
+      key: '04', id: 'section-04', name: 'D-DAY', ko: '할 일 · 마감',
+      desc: '기말고사와 과제 마감까지 남은 날. D-DAY 보드 · TO-DO · 메모를 배너 아래에서 바로.',
+      accent: '#FB7185', accent2: '#FFB020', clip: 3,
+      cta: { label: '보드 바로 보기', scroll: 'extra' },
+      items: [
+        { art: 'posters/17-dday.svg', name: 'D-DAY 보드', tag: '마감 카운트다운', scroll: 'extra', badge: 'D-DAY' },
+        { art: 'posters/18-todo.svg', name: 'TO-DO 리스트', tag: '오늘 할 일 · 진행률', scroll: 'extra', badge: 'TASKS' },
+        { art: 'posters/19-memo.svg', name: 'QUICK MEMO', tag: '빠른 메모', scroll: 'extra', badge: 'MEMO' }
+      ]
+    },
+    {
+      key: '05', id: 'section-05', name: 'AI', ko: '도구 · 어시스턴트',
+      desc: '글쓰기와 문서 분석을 맡기는 대화형 AI. 새 탭으로 바로 열어 작업을 이어간다.',
+      accent: '#818CF8', accent2: '#2DD4BF', clip: 4,
+      cta: { label: 'ChatGPT 열기', href: 'https://chatgpt.com' },
+      items: [
+        { art: 'posters/20-chatgpt.svg', name: 'ChatGPT', tag: '대화 · 글쓰기 · 요약', href: 'https://chatgpt.com', badge: 'CHAT' },
+        { art: 'posters/21-claude.svg',  name: 'Claude', tag: '긴 문서 · 코드 분석', href: 'https://claude.ai', badge: 'ANALYZE' }
+      ]
+    }
+  ];
+
+  var hero = $('#tvHero');
+  if(!hero){ return; }
+
+  var elHeroCopy   = $('.tv-hero-copy', hero);
+  var elKicker     = $('#tvHeroKicker');
+  var elTitle      = $('#tvHeroTitle');
+  var elSub        = $('#tvHeroSub');
+  var elDesc       = $('#tvHeroDesc');
+  var elActions    = $('#tvHeroActions');
+  var elIdxCur     = $('#tvIdxCur');
+  var elDots       = $('#tvDots');
+  var elRail       = $('#tvRail');
+  var elRailTitle  = $('#tvRailTitle');
+  var elRailSub    = $('#tvRailSub');
+  var elExtra      = $('#tvExtra');
+  var elTopbar     = $('.topbar');
+  var tabs         = $$('.tv-tab');
+  var cur          = 0;
+
+  /* ---------- 확장 패널(전적 · D-DAY) 이동 ---------- */
+  var gamingBody = document.getElementById('body-gaming');
+  var ddayBody   = document.getElementById('body-dday');
+  var homes = {};
+  [gamingBody, ddayBody].forEach(function(b){ if(b){ homes[b.id] = b.parentNode; } });
+
+  function mountExtra(idx){
+    var want = SECTIONS[idx].key;
+    [gamingBody, ddayBody].forEach(function(b){
+      if(!b){ return; }
+      var mine = (b === gamingBody && want === '02') || (b === ddayBody && want === '04');
+      if(mine){
+        if(b.parentNode !== elExtra){ elExtra.appendChild(b); }
+      }else if(b.parentNode === elExtra && homes[b.id]){
+        homes[b.id].appendChild(b);
+      }
+    });
+  }
+
+  /* ---------- 클립 동기화 ---------- */
+  function syncClip(idx){
+    document.dispatchEvent(new CustomEvent('citi:clip', { detail: { index: SECTIONS[idx].clip } }));
+  }
+
+  /* ---------- 렌더 ---------- */
+  function iconExternal(){
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function iconPlay(){
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l9 5-9 5z" stroke-linejoin="round"/></svg>';
+  }
+
+  function renderDots(){
+    elDots.innerHTML = SECTIONS.map(function(s, i){
+      return '<button type="button" role="tab" aria-selected="' + (i === cur) + '" aria-label="' + s.name + ' 배너 보기" data-dot="' + i + '" style="--ac:' + s.accent + '"></button>';
+    }).join('');
+  }
+
+  function railCard(it, sec){
+    var tag = it.badge ? '<span class="tv-card-tag">' + it.badge + '</span>' : '';
+    var play = '<span class="tv-card-play" aria-hidden="true">' + iconPlay() + '</span>';
+    var inner = '<span class="tv-card-art">' + tag +
+      '<img src="' + it.art + '" alt="" width="600" height="900" loading="lazy" decoding="async">' + play + '</span>' +
+      '<span class="tv-card-meta"><b>' + it.name + '</b><span>' + it.tag + '</span></span>';
+    if(it.href){
+      return '<a class="tv-card" href="' + it.href + '" target="_blank" rel="noopener noreferrer" style="--ac:' + sec.accent + '" aria-label="' + it.name + ' — 새 탭에서 열기">' + inner + '</a>';
+    }
+    var attrs = 'data-card-view="' + (it.view || '') + '"';
+    if(it.focus){ attrs += ' data-card-focus="' + it.focus + '"'; }
+    if(it.scroll){ attrs += ' data-card-scroll="' + it.scroll + '"'; }
+    return '<button class="tv-card" type="button" style="--ac:' + sec.accent + '" aria-label="' + it.name + ' 열기" ' + attrs + '>' + inner + '</button>';
+  }
+
+  function renderRail(idx){
+    var s = SECTIONS[idx];
+    elRailTitle.innerHTML = '<i>' + s.key + '</i>' + s.name + '<em>— 바로가기</em>';
+    elRailSub.textContent = s.items.length + '개 항목 · ' + s.ko;
+    elRail.innerHTML = s.items.map(function(it){ return railCard(it, s); }).join('');
+    elRail.scrollLeft = 0;
+  }
+
+  function renderActions(idx){
+    var s = SECTIONS[idx];
+    var cta = s.cta;
+    var primary;
+    if(cta.href){
+      primary = '<a class="tv-btn tv-btn-main" href="' + cta.href + '" target="_blank" rel="noopener noreferrer">' + cta.label + iconExternal() + '</a>';
+    }else if(cta.view){
+      primary = '<button class="tv-btn tv-btn-main" type="button" data-hero-view="' + cta.view + '">' + cta.label + iconExternal() + '</button>';
+    }else{
+      primary = '<button class="tv-btn tv-btn-main" type="button" data-hero-scroll="' + (cta.scroll || 'rail') + '">' + cta.label + iconExternal() + '</button>';
+    }
+    elActions.innerHTML = primary +
+      '<button class="tv-btn tv-btn-ghost" type="button" data-hero-scroll="rail">목록 보기</button>';
+  }
+
+  function paintHero(idx, animate){
+    var s = SECTIONS[idx];
+    var apply = function(){
+      elKicker.textContent = 'NIGHT CITY · ' + s.key + ' SELECT';
+      elTitle.textContent = s.name;
+      elSub.textContent = s.ko;
+      elDesc.textContent = s.desc;
+      elIdxCur.textContent = s.key;
+      hero.style.setProperty('--ac', s.accent);
+      hero.style.setProperty('--ac2', s.accent2);
+      renderActions(idx);
+      if(animate){ elHeroCopy.classList.remove('is-swap'); }
+    };
+    if(animate){
+      elHeroCopy.classList.add('is-swap');
+      window.setTimeout(apply, 170);
+    }else{
+      apply();
+    }
+  }
+
+  function select(idx, opts){
+    opts = opts || {};
+    if(idx < 0){ idx = SECTIONS.length - 1; }
+    if(idx >= SECTIONS.length){ idx = 0; }
+    cur = idx;
+    tabs.forEach(function(t, i){
+      var on = (i === idx);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      t.style.setProperty('--ac', SECTIONS[i].accent);
+    });
+    $$('[data-dot]', elDots).forEach(function(d, i){
+      d.setAttribute('aria-selected', (i === idx) ? 'true' : 'false');
+    });
+    paintHero(idx, opts.animate !== false);
+    renderRail(idx);
+    mountExtra(idx);
+    if(opts.clip !== false){ syncClip(idx); }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ select(i); });
+    t.addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft'){ return; }
+      e.preventDefault();
+      var n = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[n].click();
+      tabs[n].focus();
+    });
+  });
+
+  elDots.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-dot]') : null;
+    if(!b){ return; }
+    select(parseInt(b.getAttribute('data-dot'), 10));
+  });
+
+  $('#tvPrev').addEventListener('click', function(){ select(cur - 1); });
+  $('#tvNext').addEventListener('click', function(){ select(cur + 1); });
+
+  function railStep(dir){
+    var card = elRail.querySelector('.tv-card');
+    var w = card ? card.getBoundingClientRect().width + 14 : 190;
+    elRail.scrollBy({ left: dir * w * 2, behavior: 'smooth' });
+  }
+  var rp = $('#tvRailPrev'), rn = $('#tvRailNext');
+  if(rp){ rp.addEventListener('click', function(){ railStep(-1); }); }
+  if(rn){ rn.addEventListener('click', function(){ railStep(1); }); }
+
+  function scrollToEl(el){
+    if(!el){ return; }
+    var tb = elTopbar ? elTopbar.getBoundingClientRect().height : 66;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - tb - 14;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+
+  hero.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest){ return; }
+    var viewBtn = t.closest('[data-hero-view]');
+    if(viewBtn){
+      var name = viewBtn.getAttribute('data-hero-view');
+      var navBtn = document.querySelector('[data-go="' + name + '"]');
+      if(navBtn){ navBtn.click(); }
+      return;
+    }
+    var scrollBtn = t.closest('[data-hero-scroll]');
+    if(scrollBtn){
+      var target = scrollBtn.getAttribute('data-hero-scroll');
+      if(target === 'extra' && elExtra.firstElementChild){ scrollToEl(elExtra); }
+      else{ scrollToEl($('.tv-rail-wrap')); }
+    }
+  });
+
+  elRail.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest){ return; }
+    var card = t.closest('[data-card-view],[data-card-scroll]');
+    if(!card){ return; }
+    var view = card.getAttribute('data-card-view');
+    if(view){
+      var navBtn = document.querySelector('[data-go="' + view + '"]');
+      if(navBtn){ navBtn.click(); }
+      var focusSel = card.getAttribute('data-card-focus');
+      if(focusSel){
+        window.setTimeout(function(){
+          var el = document.querySelector(focusSel);
+          if(el){ scrollToEl(el); }
+        }, 620);
+      }
+      return;
+    }
+    if(elExtra.firstElementChild){ scrollToEl(elExtra); }
+  });
+
+  /* 탭 클릭 시 상단으로 부드럽게 */
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      if(window.pageYOffset > 40){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    });
+  });
+
+  /* 로고 → 인트로 */
+  var logo = $('#tvLogo');
+  if(logo){
+    logo.addEventListener('click', function(){
+      var back = document.getElementById('backBtn');
+      if(back){ back.click(); }
+    });
+  }
+
+  /* 스크롤 상태 */
+  if(elTopbar){
+    var onScroll = function(){
+      if(window.pageYOffset > 12){ elTopbar.classList.add('is-solid'); }
+      else{ elTopbar.classList.remove('is-solid'); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* 허브로 돌아오면 현재 탭의 야경으로 다시 고정 */
+  if('MutationObserver' in window){
+    new MutationObserver(function(){
+      if((document.body.getAttribute('data-view') || 'hub') === 'hub'){
+        window.setTimeout(function(){ syncClip(cur); }, 60);
+      }
+    }).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+  }
+
+  renderDots();
+  select(0, { animate: false });
+})();
 
 </script>
 </body>
