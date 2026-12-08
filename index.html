@@ -515,6 +515,15 @@ body[data-screen="main"] .scene-in{opacity:1;visibility:visible}
 .strip #stripNext b{color:var(--gold);font-weight:600;margin:0 5px}
 .strip-right{margin-left:auto;font-size:10.5px;letter-spacing:.1em;color:rgba(255,236,220,.44)}
 .strip-right b{color:rgba(255,209,153,.72);font-weight:500;font-variant-numeric:tabular-nums}
+.strip-smart{
+  display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+  padding:4px 11px;border-radius:999px;text-decoration:none;
+  border:1px solid rgba(255,209,153,.28);background:rgba(255,209,153,.08);
+  color:rgba(255,226,198,.92);font-size:10.5px;letter-spacing:.03em;
+  transition:color .2s,border-color .2s,background .2s;
+}
+.strip-smart:hover,.strip-smart:focus-visible{color:#FFF3E4;border-color:rgba(255,209,153,.52);background:rgba(255,209,153,.16)}
+.strip-smart span{font-size:10px;opacity:.8}
 
 /* ============================================================
    DECK + PANELS
@@ -2762,6 +2771,7 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
     <span class="who-name">오윤석 님, 환영합니다</span>
     <span class="dot-sep" aria-hidden="true">·</span>
     <span id="stripNext">다음 일정 확인 중…</span>
+    <a class="strip-smart" href="https://smartky.kyu.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="건양대 스마트포털 로그인, 새 탭에서 열기">건양대 스마트포털 <span aria-hidden="true">↗</span></a>
     <span class="strip-right">저장 <b id="lastSave">—</b></span>
   </div>
 
@@ -2990,7 +3000,7 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
             <span class="p-toggle" aria-hidden="true"><span class="p-caret">▸</span><span class="p-toggle-txt">펼치기</span></span>
           </span>
           <span class="p-preview" aria-hidden="true">
-            <span class="pv">건양대 포털</span>
+            <span class="pv">스마트포털</span>
             <span class="pv">LMS</span>
             <span class="pv">Drive</span>
             <span class="pv">Teams</span>
@@ -3044,9 +3054,14 @@ html.lite .dbd-skel{animation:none;background:rgba(255,255,255,.06)}
 
         <div class="campus">
           <div class="linkcol">
+            <a class="tile h" href="https://smartky.kyu.ac.kr/" target="_blank" rel="noopener noreferrer" style="--ac:var(--gold)" aria-label="건양대 스마트포털 로그인, 새 탭에서 열기">
+              <svg class="ti" aria-hidden="true"><use href="#i-pad"/></svg>
+              <div class="t-body"><b>건양대 스마트포털 (로그인)</b><span>smartky.kyu.ac.kr</span></div>
+              <span class="t-go" aria-hidden="true">↗</span>
+            </a>
             <a class="tile h" href="https://www.konyang.ac.kr" target="_blank" rel="noopener noreferrer" style="--ac:var(--gold)">
               <svg class="ti" aria-hidden="true"><use href="#i-school"/></svg>
-              <div class="t-body"><b>건양대학교 포털</b><span>konyang.ac.kr</span></div>
+              <div class="t-body"><b>건양대학교 홈페이지</b><span>konyang.ac.kr</span></div>
               <span class="t-go" aria-hidden="true">↗</span>
             </a>
             <a class="tile h" href="https://lms.konyang.ac.kr" target="_blank" rel="noopener noreferrer" style="--ac:var(--coral)">
