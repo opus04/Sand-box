@@ -7289,10 +7289,15 @@ html.lite .tv-rail-wrap,html.lite .tv-extra .p-body,html.lite .tv-topbar{backdro
       if(navBtn){ navBtn.click(); }
       var focusSel = card.getAttribute('data-card-focus');
       if(focusSel){
-        window.setTimeout(function(){
+        var jump = function(smooth){
           var el = document.querySelector(focusSel);
-          if(el){ scrollToEl(el); }
-        }, 620);
+          if(!el){ return; }
+          var tb = elTopbar ? elTopbar.getBoundingClientRect().height : 66;
+          var y = el.getBoundingClientRect().top + window.pageYOffset - tb - 14;
+          window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
+        };
+        window.setTimeout(function(){ jump(true); }, 520);
+        window.setTimeout(function(){ jump(false); }, 1150);
       }
       return;
     }
