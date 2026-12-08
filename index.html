@@ -6400,13 +6400,14 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
       return v;
     }
 
-    function warmQueue(){
-      if(warmDone){ return; }
+    /* 데이터를 아껴 다음 두 클립만 미리 받아둔다(모바일 데이터 보호) */
+    function warmAhead(i, n){
+      if(!isCyber()){ return; }
+      for(var k = 1; k <= (n || 2); k++){
+        var idx = (i + k) % N;
+        if(idx !== cur){ ensure(idx); }
+      }
       warmDone = true;
-      vids.forEach(function(v, i){
-        if(i === cur){ return; }
-        window.setTimeout(function(){ if(isCyber()){ ensure(i); } }, 2200 + i * 1400);
-      });
     }
 
     function play(v){
@@ -6439,9 +6440,7 @@ html[data-time="cyber"] .kicker{text-shadow:0 2px 10px rgba(0,0,0,.75)}
       }
       if(!pausedByContext()){ play(next); }
       /* 다음 클립은 미리 받아 페이드가 끊기지 않게 한다 */
-      var ahead = vids[(i + 1) % N];
-      if(ahead && isCyber()){ ensure((i + 1) % N); }
-      warmQueue();
+      warmAhead(i, 2);
     }
 
     function nextIndex(){
