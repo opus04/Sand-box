@@ -3068,7 +3068,7 @@ html[data-time="cyber"] .emblem svg{
 body:not([data-view="hub"]) #tvHub{display:none !important}
 #main .strip{
   display:flex;align-items:center;justify-content:flex-start;gap:10px;
-  max-width:1680px;margin:0 auto;padding:9px clamp(16px,3vw,44px) 0;
+  width:100%;max-width:1680px;margin:0 auto;padding:9px clamp(16px,3vw,44px) 0;
   background:none;border:0;box-shadow:none;
   font-size:11.5px;color:rgba(214,232,246,.62)
 }
@@ -3127,14 +3127,14 @@ body:not([data-view="hub"]) #tvHub{display:none !important}
 .tv-hero{
   position:relative;isolation:isolate;
   display:flex;align-items:flex-end;
-  min-height:clamp(320px,45vh,470px);
+  min-height:clamp(310px,42vh,450px);
   padding:clamp(20px,3.4vw,52px) clamp(20px,4.4vw,64px) clamp(52px,6.4vh,74px);
   overflow:hidden;
 }
 .tv-hero::before{ /* 텍스트 가독용 좌측 베일 (야경은 최소한만 덮는다) */
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
-    linear-gradient(96deg,rgba(3,7,16,.80) 0%,rgba(3,7,16,.52) 34%,rgba(3,7,16,.10) 62%,rgba(3,7,16,0) 100%),
+    linear-gradient(96deg,rgba(3,7,16,.70) 0%,rgba(3,7,16,.40) 34%,rgba(3,7,16,.06) 62%,rgba(3,7,16,0) 100%),
     linear-gradient(180deg,rgba(3,7,16,.42) 0%,rgba(3,7,16,0) 34%,rgba(3,7,16,.18) 76%,rgba(3,7,16,.82) 100%);
 }
 .tv-hero-copy{max-width:min(720px,74%);transition:opacity .34s ease,transform .34s ease}
@@ -3194,7 +3194,7 @@ body:not([data-view="hub"]) #tvHub{display:none !important}
 .tv-rail-wrap{
   position:relative;
   margin:clamp(6px,1.6vh,18px) clamp(10px,2vw,26px) 0;
-  padding:clamp(16px,2.4vh,26px) clamp(14px,2.2vw,34px) clamp(18px,2.6vh,28px);
+  padding:clamp(14px,2vh,22px) clamp(14px,2.2vw,34px) clamp(14px,2vh,22px);
   border-radius:20px;
   background:linear-gradient(170deg,rgba(6,13,24,.72),rgba(4,9,18,.86));
   border:1px solid rgba(120,200,255,.10);
@@ -3216,7 +3216,7 @@ body:not([data-view="hub"]) #tvHub{display:none !important}
 .tv-rail-nav button:hover{background:rgba(120,200,255,.14);border-color:rgba(120,200,255,.4)}
 
 .tv-rail{
-  display:grid;grid-auto-flow:column;grid-auto-columns:clamp(138px,11.6vw,182px);
+  display:grid;grid-auto-flow:column;grid-auto-columns:clamp(128px,10.6vw,168px);
   gap:clamp(10px,1.1vw,16px);
   overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
   padding:2px 2px 8px;scrollbar-width:none;
